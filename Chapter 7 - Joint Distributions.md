@@ -1229,3 +1229,322 @@ f_{Y \mid X}(y \mid x)
 $$
 
 for $0 \lt x \lt y \lt 1$, otherwise 0.
+
+### Q18
+
+Let $(X,Y)$ be a uniformly random point in the triangle in the plane with vertices $(0,0),(0,1),(1,0)$. Find the joint PDF of X and Y, the marginal PDF of X, and the
+conditional PDF of X given Y.
+
+Answer:
+
+Since $(X,Y)$ is a uniformly random point in the triangle, we can let $f_{X,Y} = c$, and we have
+$$
+\begin{aligned}
+\int_0^1 \int_0^{1-x} c \,dy \,dx
+&= c \int_0^1 \int_0^{1-x} \,dy \,dx \\
+&= c \int_0^1 (1-x) \,dx \\
+&= -c \frac{(1-x)^2}{2} \Big|_0^1 \\
+&= -c(0-\frac{1}{2}) \\
+&= \frac{c}{2} \\
+&= 1
+\end{aligned}
+$$
+So, $c=2$. Therefore, we have
+$$
+f_{X,Y}(x,y)=
+\begin{cases}
+2,&0<x<1,\quad 0<y<1-x,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+For a given $y$, the range of $x$ is $0 \lt x \lt 1-y$.
+$$
+f_Y(y) = \int_0^{1-y} 2 \,dx = 2-2y
+$$
+
+$$
+f_{X \mid Y} = \frac{f_{X,Y}(x,y)}{f_Y(y)} = \frac{2}{2-2y} = \frac{1}{1-y}
+$$
+
+for $0<x<1,\quad 0<y<1-x$, otherwise 0.
+
+### 19
+
+A random point $(X,Y,Z)$ is chosen uniformly in the ball
+$$
+B = \{(x,y,z) : x^2+y^2+z^2 = 1\}
+$$
+
+(a) Find the joint PDF of $X,Y,Z$.
+
+(b) Find the joint PDF of $X,Y$.
+
+(c) Find an expression for the marginal PDF of $X$, as an integral.
+
+Answer:
+
+(a)
+
+The volume of the ball is $4/3 \pi$, so the joint PDF is
+$$
+f_{X,Y,Z}(x,y,z) =
+\begin{cases}
+\frac{3 \pi}{4} & x^2+y^2+z^2 = 1, \\
+0 & \text{otherwise.}
+\end{cases}
+$$
+
+(b)
+$$
+f_{X,Y}(x,y) = \int_{-\sqrt{1-x^2 - y^2}}^{+\sqrt{1-x^2 - y^2}} \frac{3 \pi}{4} \,dz 
+= \frac{3 \pi \sqrt{1-x^2 - y^2}}{2}
+$$
+
+for $x^2+y^2 \le 1$, otherwise 0.
+
+(c)
+
+$$
+\begin{aligned}
+f_X(x)
+&= \int_{-\sqrt{1-x^2}}^{+\sqrt{1-x^2}} \frac{3 \pi \sqrt{1-x^2 - y^2}}{2} \,dy
+\end{aligned}
+$$
+
+### Q20
+
+Let $U_1,U_2,U_3$ be i.i.d. $\operatorname{Unif}(0,1)$, and let $L=\min(U_1,U_2,U_3)$, $M = \max(U_1,U_2,U_3)$.
+
+(a) Find the marginal CDF and marginal PDF of M, and the joint CDF and joint PDF
+of $L,M$.
+
+Hint: For the latter, start by considering $P(L \ge l,M \le m)$.
+
+(b) Find the conditional PDF of $M$ given $L$.
+
+Answer:
+
+(a)
+
+For $M$, we have
+$$
+\begin{aligned}
+F_M(m)
+&= P(\max(U_1,U_2,U_3) \lt m) \\
+&= P(U_1 \lt m, U_2 \lt m, U_3 \lt m) \\
+&= P(U_1 \lt m) P(U_2 \lt m) P(U_3 \lt m) \\
+&= m^3
+\end{aligned}
+$$
+for $0 \lt m \lt 1$.
+
+For the PDF of $M$, we have
+$$
+f_M(m) = 3 m^2
+$$
+for $0 \lt m \lt 1$.
+
+
+For the joint CDF of $L, M$, we have
+$$
+\begin{aligned}
+F_{L,M}(l,m)
+&= P(L \lt l, M \lt m) \\
+&= P(M \lt m) - P(L \gt l, M \lt m) \\
+&= P(M \lt m) - P(l \lt U_1 \lt m, l \lt U_2 \lt m, l \lt U_3 \lt m,) \\
+&= P(M \lt m) - P(l \lt U_1 \lt m)^3 \\
+&= m^3 - (m-l)^3
+\end{aligned}
+$$
+for $0 \le L \le M \le 1$.
+
+For the joint PDF of $L, M$, we have
+$$
+\begin{aligned}
+f_{L,M}(l,m)
+&= \frac{\partial^2}{\partial l, \partial m} F_{L,M}(l,m) \\
+&= \frac{d}{dl}(3m^2 - 3(m-l)^2) \\
+&= 6(m-l)
+\end{aligned}
+$$
+for $0 \le L \le M \le 1$.
+
+### Q21
+
+Find the probability that the quadratic polynomial $Ax^2 +Bx+1$, where the coefficients $A$ and $B$ are determined by drawing i.i.d. $\operatorname{Unif}(0,1)$ random variables, has at least one real root.
+
+Hint: By the quadratic formula, the polynomial $ax^2 + bx+ c$ has a real root if and only
+if $b^2−4ac \ge 0$.
+
+Answer:
+
+Let $X=B^2, Y=4A$.
+
+So we need to find the probability of 
+$$
+P(B^2 \ge 4A) = P(X \ge Y)
+$$
+
+We can first find the joint CDF of $X,Y$. And since $A, B$ are independent so does $X, Y$, so we have
+$$
+\begin{aligned}
+F_{X,Y}(x,y)
+&= P(X \lt x)P(Y \lt y) \\
+&= P(B \lt \sqrt{x}) P(A \lt \frac{y}{4}) \\
+&= \frac{y \sqrt{x}}{4}
+\end{aligned}
+$$
+
+And the joint PDF of $X,Y$ is
+$$
+f_{X,Y} = \frac{1}{8 \sqrt{x}}
+$$
+for $0 \lt X \le 1$ and $0 \le Y \le 4$.
+
+So
+$$
+\begin{aligned}
+P(X \ge Y) 
+&= \frac{1}{8}\int_0^1 \int_0^x \frac{1}{\sqrt{x}} \,dy \,dx \\
+&= \frac{1}{8}\int_0^1 \sqrt{x} \,dx \\
+&= \frac{1}{8} \frac{2}{3}x^{3/2} \Big|_0^1 \\
+&= \frac{1}{12}
+\end{aligned}
+$$
+
+### Q22
+
+Let $X$ and $Y$ each have support $(0,\infty)$ marginally, and suppose that the joint PDF $f_{X,Y}$ of $X$ and $Y$ is positive for $0 \lt x \lt y$ and 0 otherwise.
+
+(a) What is the support of the conditional PDF of $Y$ given $X= x$?
+
+(b) Show that $X$ and $Y$ can’t be independent.
+
+Answer:
+
+(a)
+
+$$
+y \in (x, \infty), \qquad \text{for fixed $x \gt 0$.}
+$$
+
+(b)
+If we know that $Y = 1$, it changes the support of $X$, so they can't be independent.
+
+### Q23
+
+The volume of a region in $n$-dimensional Euclidean space $\mathbb{R}^n$ is the integral of 1 over
+that region. The unit ball in $\mathbb{R}^n$ is $\{(x_1,\ldots,x_n) : x_1^2 + \ldots + x_n^2 \le 1\}$, the ball of radius 1 centered at 0. As mentioned in Section A.7 of the math appendix, the volume of the
+unit ball in $n$ dimensions is
+$$
+v_n = \frac{\pi^{n/2}}{\Gamma(n/2+1)}
+$$
+where $\Gamma$ is the gamma function, a very famous function which is defined by
+$$
+\Gamma(a) = \int_0^\infty x^a e^{-x} \frac{dx}{x}
+$$
+for all $a > 0$, and which will play an important role in the next chapter. A few useful facts about the gamma function (which you can assume) are that $\Gamma(a+1) = a \Gamma(a)$ for any $a > 0$, and that $\Gamma(1) = 1$ and $\Gamma(1/2) = \sqrt{\pi}$. Using these facts, it follows that $\Gamma(n) = (n−1)!$ for $n$ a positive integer, and we can also find $\Gamma(n+1/2)$ when $n$ is a nonnegative integer. For practice, verify that $v_2 = \pi$ (the area of the unit disk in 2dimensions) and $v_3 =
+4/3 \pi$ (the volume of the unit ball in 3 dimensions).
+
+Let $U_1,U_2,\ldots,U_n \sim \operatorname{Unif}(−1,1)$ be i.i.d.
+
+(a) Find the probability that $(U_1,U_2,\ldots,U_n)$ is in the unit ball in $\mathbb{R}^n$.
+
+(b) Evaluate the result from (a) numerically for $n = 1,2,\ldots,10$, and plot the results
+(using a computer unless you are extremely good at making hand-drawn graphs). The
+facts above about the gamma function are sufficient so that you can do this without
+doing any integrals, but you can also use the command gamma in R to compute the
+gamma function.
+
+(c) Let $c$ be a constant with $0 \lt c \lt 1$, and let $X_n$ count how many of the $U_j$ satisfy
+$|U_j|>c$. What is the distribution of $X_n$?
+
+(d) For $c= 1/\sqrt{2}$, use the result of Part (c) to give a simple, short derivation of what
+happens to the probability from (a) as $n \to \infty$.
+
+Answer:
+
+(a)
+
+The probability is the ratio of volumes between the ball and the containing box in of the ball $\mathbb{R}^n $. The volume of the containing box is $2^n$, so the probability is
+$$
+\frac{\pi^{n/2}}{\Gamma(n/2+1) 2^n}
+$$
+
+(b)
+
+In two dimensions, the unit disk occupies nearly 79% of the containing square. But in ten dimensions, the unit ball occupies only about 0.25% of the containing hypercube.
+
+(c)
+
+Let $I_i$ be the indicator of $|U_i| \gt c$. We have
+$$
+\begin{aligned}
+X_n
+= \sum_1^n I_i
+\end{aligned}
+$$
+
+We know that
+$$
+I_i \sim \operatorname{Bern}(1-c)
+$$
+
+Therefore, 
+$$
+X_n \sim \operatorname{Bin}(n, 1-c).
+$$
+
+(d)
+
+Skip.
+
+### Q24
+
+Two students, A and B, are working independently on homework assignments. Student A takes $Y_1 \sim \operatorname{Expo}(\lambda_1)$ hours to finish their homework, while B takes
+$Y_2 \sim \operatorname{Expo}(\lambda_2)$ hours.
+
+(a) Find the CDF and PDF of $Y_1/Y_2$, the ratio of their problem-solving times.
+
+(b) Find the probability that A finishes their homework before B does.
+
+Answer:
+
+(a)
+
+$$
+F_{Y_1/Y_2}(t) = P(Y_1/Y_2 \lt t) = P(Y_1 \lt t Y_2)
+$$
+
+To find the probability, we can take integral on the joint PDF.
+$$
+\begin{aligned}
+P(Y_1 \lt t Y_2)
+&= \int_0^\infty \int_{\frac{y_1}{t}}^\infty \lambda_1 \lambda_2 e^{-\lambda_1 y_1 - \lambda_2 y_2} \,dy_2 \,dy_1 \\
+&= \lambda_1 \lambda_2 \int_0^\infty \left( \frac{e^{-\lambda_1 y_1 - \lambda_2 y_2}}{-\lambda_2} \Big|_{\frac{y_1}{t}}^\infty \right) \,dy_1 \\
+&= \lambda_1 \lambda_2 \int_0^\infty \frac{e^{-\lambda_1 y_1 - \frac{\lambda_2}{t} y_1}}{\lambda_2} \,dy_1 \\
+&= \lambda_1 \int_0^\infty e^{-\lambda_1 y_1 - \frac{\lambda_2}{t} y_1} dy_1 \\
+&= \lambda_1 \frac{e^{-\lambda_1 y_1 - \frac{\lambda_2}{t} y_1}}{-\lambda_1-\frac{\lambda_2}{t}} \Big|_0^\infty \\
+&= \lambda_1(0 - \frac{1}{-\lambda_1-\frac{\lambda_2}{t}}) \\
+&= \frac{\lambda_1}{\lambda_1 + \frac{\lambda_2}{t}} \\
+&= \frac{t \lambda_1}{t\lambda_1 + \lambda_2}
+\end{aligned}
+$$
+for $0 \lt t$, otherwise 0.
+
+So the PDF is
+$$
+\begin{aligned}
+\frac{d}{dt} \frac{t \lambda_1}{t\lambda_1 + \lambda_2}
+&= \frac{\lambda_1(t \lambda_1 + \lambda_2) - t \lambda_1^2}{(t \lambda_1 + \lambda_2)^2} \\
+&= \frac{\lambda_1 \lambda_2}{(t \lambda_1 + \lambda_2)^2}
+\end{aligned}
+$$
+
+(b)
+
+So we need to find
+$$
+P(Y_1/Y_2 \lt 1) = P(Y_1/Y_2 \lt 1) = \frac{\lambda_1}{\lambda_1 + \lambda_2}
+$$
