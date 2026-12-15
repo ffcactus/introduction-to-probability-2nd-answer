@@ -491,3 +491,13 @@ $$
 $$
 M_X(t) = \frac{\lambda}{\lambda-t}, \quad \text{for $t \lt \lambda$.}
 $$
+
+## Poisson Process
+
+Definition:
+
+A process of arrivals in continuous time is called a Poisson process with rate $\lambda$ if the following two conditions hold:
+
+1. The number of arrivals that occur in an interval of length $t$ is a $\operatorname{Pois}(\lambda t)$ random variable.
+
+2. The numbers of arrivals that occur in disjoint intervals are independent of each other. For example, the numbers of arrivals in the intervals $(0,10),[10,12)$, and $[15,\infty)$ are independent.

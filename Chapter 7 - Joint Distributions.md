@@ -26,7 +26,7 @@ P(\text{meet})
 \end{aligned}
 $$
 
-We have 
+We have
 $$
 f_X(x) = \frac{1}{60}, \quad f_Y(y) = \frac{1}{60}
 $$
@@ -56,7 +56,7 @@ P(X - Y \le 15 \mid X \gt Y)
 \end{aligned}
 $$
 
-By symmetry, we have 
+By symmetry, we have
 $$
 P(Y - X \le 15 \mid Y \gt X) = P(X - Y \le 15 \mid X \gt Y)
 $$
@@ -92,7 +92,7 @@ Answer:
 
 (a) There is nothing that restrict the arriving order, so by symmetry, Carl has $1/3$ probability to be arrives first.
 
-(b) 
+(b)
 
 Let $X, Y, Z$ be the arriving time in minutes after 1 pm, for Alice, Bob and Carl, respectively.
 
@@ -123,7 +123,7 @@ $$
 By inclusion and exclusion rule, symmetric and the result from (b), we have
 $$
 \begin{aligned}
-P(\text{Party formed after more than 10 minutes of Carl's arrive}) 
+P(\text{Party formed after more than 10 minutes of Carl's arrive})
 &= P(X \gt 20 \mid X \gt  10) + P(Y \gt 20 \mid Y \gt 10) - P(X \gt 20, Y \gt 20 \mid X \gt 10, Y \gt 10) \\
 &= 2 P(X \gt 20 \mid X \gt  10) - \frac{1}{4} \\
 &= 2 \frac{P(X \gt 20, X \gt 10)}{P(X \gt 10)} - \frac{1}{4} \\
@@ -378,7 +378,7 @@ for $x=1,\ldots,6$ and $0 \le y \le x$. Otherwise, $P(X=x, Y=y) = 0$. Obviously,
 
 $$
 \begin{aligned}
-P(X=x) 
+P(X=x)
 &= \sum_{y=0}^x P(X=x, Y=y) \\
 &= \frac{1}{6} \sum_{k=0}^x \left( \binom{x}{k} p^k (1-p)^{x-k} \right) \\
 &= \frac{1}{6}
@@ -387,7 +387,7 @@ $$
 
 $$
 \begin{aligned}
-P(Y=y) 
+P(Y=y)
 &= \sum_{x=\max(1,y)}^6 P(X=x, Y=y) \\
 \end{aligned}
 $$
@@ -455,7 +455,7 @@ This follows the exact story of Hypergeometric distribution.
 
 Since knowing $X$ directly determine the value of $Y$ we have
 $$
-P(Y=y \mid X=x) = 
+P(Y=y \mid X=x) =
 \begin{cases}
 1 & x+y=k, \\
 0 & \text{otherwise}.
@@ -486,7 +486,7 @@ f_{X,Y}(x,y)
 &= f_X(x) f_{Y \mid X}(y \mid x) \\
 &= \frac{1}{L} \frac{1}{x} \\
 &= \frac{1}{xL}
-\end{aligned} 
+\end{aligned}
 $$
 
 for $0 \lt y \lt x \lt L$. Otherwise, $f_{X,Y}(x, y) = 0$.
@@ -503,7 +503,6 @@ f_X(x)
 $$
 
 So the marginal distribution of $X$ is $\operatorname{Unif}(0, L)$.
-
 
 (c)
 
@@ -522,7 +521,7 @@ So the conditional distribution of $Y$ given $X=x$ is $\operatorname{Unif}(0,x)$
 
 $$
 \begin{aligned}
-f_Y(y) 
+f_Y(y)
 &= \int_y^L f_{X,Y}(x,y) \, dx \\
 &= \int_y^L \frac{1}{xL} \, dx \\
 &= \frac{1}{L} \ln(x) \Big|_y^L \\
@@ -732,13 +731,13 @@ $$
 Given $T=t$, it is a fixed value. $f_T(t)$ must be the value that normalize it. So we have
 $$
 \begin{aligned}
-\int_0^t \frac{\lambda^2 e^{-\lambda t}}{f_T(t)} \, dx = 1 
+\int_0^t \frac{\lambda^2 e^{-\lambda t}}{f_T(t)} \, dx = 1
 &\iff \frac{\lambda^2 e^{-\lambda t}}{f_T(t)}t = 1
 &\iff f_T(t) = t \lambda^2 e^{-\lambda t}
 \end{aligned}
 $$
 
-Therefore, 
+Therefore,
 $$
 f_{X \mid T}(x \mid t) = \frac{\lambda^2 e^{-\lambda t}}{t \lambda^2 e^{-\lambda t}} = \frac{1}{t}
 $$
@@ -776,7 +775,7 @@ for real $x,y,z$.
 
 (b)
 
-Knowing $Y=y$ will update our belief to the $\mathbb{E}[Y]$, and since $\mathbb{E}[Y 
+Knowing $Y=y$ will update our belief to the $\mathbb{E}[Y]$, and since $\mathbb{E}[Y
 \mid X=x] = \mathbb{E}[Z \mid X=x] = x$, it will also update our belief of the distribution of $Z$.
 
 (c)
@@ -815,7 +814,7 @@ f_{Y,Z}(y,z)
 \end{aligned}
 $$
 
-Let $u = \sqrt{3}(x-t)$, we have 
+Let $u = \sqrt{3}(x-t)$, we have
 $$
 \begin{aligned}
 \int_{-\infty}^{+\infty} \frac{1}{\sqrt{2 \pi}} \exp(-\frac{(\sqrt{3}(x-t))^2}{2}) \, dx
@@ -1026,11 +1025,10 @@ If $Y \gt X$ the area is $1/8$, so the probability is $1/4$.
 
 The same to part(a).
 
-
 ### Q15
 
 Let $X$ and $Y$ be continuous r.v.s., with joint CDF $F(x,y)$. Show that the probability
-that $(X,Y)$ falls into the rectangle $[a_1,a_2] \times [b_1,b_2]$ is 
+that $(X,Y)$ falls into the rectangle $[a_1,a_2] \times [b_1,b_2]$ is
 $$
 F(a_2,b_2)−F(a_1,b_2) + F(a_1,b_1)−F(a_2,b_1).
 $$
@@ -1042,9 +1040,9 @@ $$
 P(a_1 \lt X \lt a_2, Y \lt y) = F(a_2, y) - F(a_1, y)
 $$
 
-And 
+And
 $$
-P(a_1 \lt X \lt a_2, b_1 \lt Y \lt b_2) = F(a_2, b_2) - F(a_1, b_2) - (F(a_2, b_1) - F(a_1, b_1)) 
+P(a_1 \lt X \lt a_2, b_1 \lt Y \lt b_2) = F(a_2, b_2) - F(a_1, b_2) - (F(a_2, b_1) - F(a_1, b_1))
 $$
 
 Which is
@@ -1120,7 +1118,7 @@ $$
 
 (c)
 
-By symmetry, 
+By symmetry,
 $$
 \begin{aligned}
 f_X(x) = f_Y(x)
@@ -1134,7 +1132,7 @@ for $0 \lt x \lt 1$, otherwise is 0.
 
 $$
 \begin{aligned}
-f_{Y \mid X} 
+f_{Y \mid X}
 &= \frac{f_{X,Y}(x, y)}{f_X(x)} \\
 &= \frac{x+y}{x+\frac{1}{2}} \\
 &= \frac{2x + 2y}{2x + 1}
@@ -1166,7 +1164,7 @@ $$
 \int_0^1 \int_0^y cxy \,dx \,dy = 1
 $$
 
-And 
+And
 $$
 \begin{aligned}
 \int_0^1 \int_0^y cxy \,dx \,dy
@@ -1181,14 +1179,14 @@ so we have $c=8$.
 
 (b)
 
-$X, Y$ is not independent, since in the range of $[0, 1]$ we have $X \lt Y$. 
+$X, Y$ is not independent, since in the range of $[0, 1]$ we have $X \lt Y$.
 
 (c)
 
 First, we find the marginal CDF.
 $$
 \begin{aligned}
-F_X(x) 
+F_X(x)
 &= \int_0^x \int_x^1 8xy \,dy \,dx \\
 &= \int_0^x 4xy^2 \Big|_x^1 \,dx \\
 &= \int_0^x (4x - 4x^3) dx \\
@@ -1199,7 +1197,7 @@ $$
 
 $$
 \begin{aligned}
-F_Y(y) 
+F_Y(y)
 &= \int_0^y \int_0^y 8xy \,dx \,dy \\
 &= \int_0^y 4 y x^2 \Big|_0^y \,dy \\
 &= \int_0^y 4 y^3 \,dy \\
@@ -1297,7 +1295,7 @@ $$
 
 (b)
 $$
-f_{X,Y}(x,y) = \int_{-\sqrt{1-x^2 - y^2}}^{+\sqrt{1-x^2 - y^2}} \frac{3 \pi}{4} \,dz 
+f_{X,Y}(x,y) = \int_{-\sqrt{1-x^2 - y^2}}^{+\sqrt{1-x^2 - y^2}} \frac{3 \pi}{4} \,dz
 = \frac{3 \pi \sqrt{1-x^2 - y^2}}{2}
 $$
 
@@ -1345,7 +1343,6 @@ f_M(m) = 3 m^2
 $$
 for $0 \lt m \lt 1$.
 
-
 For the joint CDF of $L, M$, we have
 $$
 \begin{aligned}
@@ -1381,7 +1378,7 @@ Answer:
 
 Let $X=B^2, Y=4A$.
 
-So we need to find the probability of 
+So we need to find the probability of
 $$
 P(B^2 \ge 4A) = P(X \ge Y)
 $$
@@ -1405,7 +1402,7 @@ for $0 \lt X \le 1$ and $0 \le Y \le 4$.
 So
 $$
 \begin{aligned}
-P(X \ge Y) 
+P(X \ge Y)
 &= \frac{1}{8}\int_0^1 \int_0^x \frac{1}{\sqrt{x}} \,dy \,dx \\
 &= \frac{1}{8}\int_0^1 \sqrt{x} \,dx \\
 &= \frac{1}{8} \frac{2}{3}x^{3/2} \Big|_0^1 \\
@@ -1491,7 +1488,7 @@ $$
 I_i \sim \operatorname{Bern}(1-c)
 $$
 
-Therefore, 
+Therefore,
 $$
 X_n \sim \operatorname{Bin}(n, 1-c).
 $$
@@ -1548,3 +1545,503 @@ So we need to find
 $$
 P(Y_1/Y_2 \lt 1) = P(Y_1/Y_2 \lt 1) = \frac{\lambda_1}{\lambda_1 + \lambda_2}
 $$
+
+### Q25
+
+Two companies, Company 1 and Company 2, have just been founded. Stock market crashes occur according to a Poisson process with rate $\lambda_0$. Such a crash would put both companies out of business. For $j \in \{1,2\}$, there may be an adverse event of type $j$, which puts Company $j$ out of business (if it is not already out of business) but does not affect the other company; such events occur according to a Poisson process with rate $\lambda j$. If there has not been a stock market crash or an adverse event of type $j$, then Company $j$ remains in business. The three Poisson processes are independent of each other. Let $X_1$ and $X_2$ be how long Company 1 and Company 2 stay in business, respectively.
+
+(a) Find the marginal distributions of $X_1$ and $X_2$.
+
+(b) Find $P(X_1 \gt x_1,X_2 \gt x_2)$, and use this to find the joint CDF of $X_1$ and $X_2$.
+
+Answer:
+
+(a)
+
+Let $T_0, T_1, T_2$ be the occurrence of the market crash, adverse to Company 1 and adverse to Company 2, respectively. By the story of Poisson process, we know that
+$$
+T_0 \sim \operatorname{Expo}(\lambda_0) \\
+T_1 \sim \operatorname{Expo}(\lambda_1) \\
+T_2 \sim \operatorname{Expo}(\lambda_2) \\
+$$
+
+So
+$$
+\begin{aligned}
+F_{X_1}(x)
+&= P(X_1 \lt x) \\
+&= 1 - P(X_1 \gt x) \\
+&= 1 - P(T_0 \gt x, T_1 \gt x) \\
+&= 1 - P(T_0 \gt x)P(T_1 \gt x) \\
+&= 1- e^{-x(\lambda_0 + \lambda_1)}
+\end{aligned}
+$$
+
+Similarly
+$$
+F_{X_2}(x) = 1 - e^{-x(\lambda_0 + \lambda_2)}
+$$
+
+(b)
+
+$$
+\begin{aligned}
+P(X_1 \gt x_1, X_2 \gt x_2)
+&= P(T_1 \gt x_1, T_2 \gt x_2, T_0 \gt \max(x_1, x_2)) \\
+&= P(T_1 \gt x_1) P(T_2 \gt x_2) P(T_0 \gt \max(x_1, x_2)) \\
+&= e^{- \lambda_1 x_1 - \lambda_2 x_2 - \lambda_0 \max(x_1, x_2)}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+F_{X_1, X_2}
+&= P(X_1 \le x_1, X_2 \le x_2) \\
+&= P(X_1 \le x_1) + P(X_2 \le x_2) - P(X_1 \le x_1 \cup X_2 \le x_2) \\
+&= P(X_1 \le x_1) + P(X_2 \le x_2) - P(X_1 \gt x_1, X_2 \gt x_2)^c \\
+&= 1 - e^{-x(\lambda_0 + \lambda_1)} - e^{-x(\lambda_0 + \lambda_2)} + e^{- \lambda_1 x_1 - \lambda_2 x_2 - \lambda_0 \max(x_1, x_2)}
+\end{aligned}
+$$
+
+### Q26
+
+The bus company from Blissville decides to start service in Blotchville, sensing a promising business opportunity. Meanwhile, Fred has moved back to Blotchville. Now when Fred arrives at the bus stop, either of two independent bus lines may come by (both of which take him home). The Blissville company’s bus arrival times are exactly 10 minutes apart, whereas the time from one Blotchville company bus to the next is $\operatorname{Expo}(1/10)$. Fred arrives at a uniformly random time on a certain day.
+
+(a) What is the probability that the Blotchville company bus arrives first?
+
+Hint: One good way is to use the continuous law of total probability.
+
+(b) What is the CDF of Fred’s waiting time for a bus?
+
+Answer:
+
+(a)
+
+Let $X$ and $Y$ be the time to wait for the next bus from Blissville company and Blotchville company respectively. We have
+$$
+X \sim \operatorname{Unif}(0,10)
+$$
+and
+$$
+Y \sim \operatorname{Expo}(1/10)
+$$
+because of the memoryless of Exponential distribution. We need to find $P(Y \lt X)$.
+
+$$
+\begin{aligned}
+P(Y \lt X)
+&= \int_0^{10} \int_0^x f_{X,Y}(x,y) \,dy \,dx \\
+&= \int_0^{10} \int_0^x f_X(x) f_Y(y) \,dy \,dx \\
+&= \int_0^{10} \int_0^x \frac{1}{10} \frac{1}{10} e^{-\frac{y}{10}} \,dy \,dx \\
+&= \frac{1}{100} \int_0^{10} \int_0^x e^{-\frac{y}{10}} \,dy \,dx \\
+&= \frac{1}{100} \int_0^{10} \left( -10 e^{-\frac{y}{10}} \right) \Big|_0^x \,dx \\
+&= \frac{1}{100} \int_0^{10} 10(1-e^{-\frac{x}{10}}) \,dx \\
+&= \frac{1}{10} \int_0^{10} (1-e^{-\frac{x}{10}})\,dx \\
+&= \frac{1}{10} \left(10 - \int_0^{10} e^{-\frac{x}{10}} \,dx \right) \\
+&= e^{-1}
+\end{aligned}
+$$
+
+(b)
+
+Let $Z = \min(X, Y)$, so the CDF of waiting time is
+$$
+\begin{aligned}
+F_Z(z)
+&= P(X \lt z \cup Y \lt z) \\
+&= P(X \lt z) + P(Y \lt z) - P(X \lt z \cap Y \lt z) \\
+&= P(X \lt z) + P(Y \lt z) - P(X \lt z)P(Y \lt z) \\
+&= \frac{z}{10} + 1-e^{-\frac{z}{10}} - \frac{z(1-e^{-\frac{z}{10}})}{10} \\
+&= \frac{10 - 10e^{-\frac{z}{10}}+ ze^{-\frac{z}{10}}}{10} \\
+&= 1-\left(1-\frac{z}{10}\right)e^{-z/10}.
+\end{aligned}
+$$
+
+Therefore
+$$
+F_Z(z)=
+\begin{cases}
+0,&z<0,\\[4pt]
+1-\left(1-\frac{z}{10}\right)e^{-z/10},
+&0\le z\le10,\\[4pt]
+1,&z>10.
+\end{cases}
+$$
+
+### Q27
+
+A longevity study is being conducted on $n$ married hobbit couples. Let $p$ be the probability that an individual hobbit lives at least until their eleventy-first birthday, and assume that the lifespans of different hobbits are independent. Let $N_0,N_1,N_2$ be the number of couples in which neither hobbit reaches age eleventy-one, one hobbit does but not the other, and both hobbits reach eleventy-one, respectively.
+
+(a) Find the joint PMF of $N_0,N_1,N_2$.
+
+_For the rest of this problem, suppose that it is observed that exactly h of the cohort of hobbits reach their eleventy-first birthdays._
+
+(b) Using (a) and the definition of conditional probability, find the conditional PMF of $N_2$ given this information, up to a normalizing constant (that is, you do not need to find the normalizing constant in this part, but just to give a simplified expression that is proportional to the conditional PMF). For simplicity, you can and should ignore multiplicative constants in this part; this includes multiplicative factors that are functions
+of $h$, since $h$ is now being treated as a known constant.
+
+(c) Now obtain the conditional PMF of $N_2$ using a direct counting argument, now including any normalizing constants needed in order to have a valid conditional PMF.
+
+(d) Discuss intuitively whether or not $p$ should appear in the answer to (c).
+
+(e) What is the conditional expectation of $N_2$, given the above information (simplify fully)? This can be done without doing any messy sums.
+
+Answer:
+
+(a)
+
+Let $q=1-p$.
+
+We know that
+$$
+P(\text{neigher reaches age}) = q^2 \\
+P(\text{both reach age}) = p^2
+$$
+So
+$$
+P(\text{exact one reaches age}) = 1 - P(\text{neigher reaches age}) - P(\text{both reach age}) = 1-p^2-q^2 = 2pq
+$$
+
+By the definition of Multinomial distribution, we have
+$$
+P(N_0=x,N_1=y,N_2=z) = \frac{n!}{x!y!z!} \cdot q^{2x} \cdot (2pq)^y \cdot p^{2z}
+$$
+for non negative $x,y,z$ and satisfying $x+y+z=n$, otherwise 0.
+
+(b)
+
+Let $H$ be the number of hobbits in the samples that reached their eleventy-first birthdays.
+$$
+\begin{aligned}
+P(N_2 = z \mid H=h)
+&= \frac{P(H=h \mid N_2 = z) P(N_2 = z)}{P(H=h)} \\
+&= \frac{P(N_0=n-h+z, N_1=h-2z \mid N_2 = z) P(N_2 = z)}{P(H=h)} \\
+&= \frac{P(N_0=n-h+z, N_1=h-2z, N_2 = z)}{P(H=h)} \\
+\end{aligned}
+$$
+
+Therefore, we have
+$$
+P(N_2=z\mid H=h)
+\propto
+P(N_0=n-h+z,N_1=h-2z,N_2=z).
+$$
+
+(c)
+
+$$
+P(N_2 = z \mid H=h) = \frac{\text{number of favorable outcomes that $N_2=z$}}{\text{number of possible outcomes that there are $h$ hobbits reach their eleventy-first birthdays}}
+$$
+
+The number of possible outcomes that there are $h$ hobbits reach their eleventy-first birthdays is
+$$
+\binom{2n}{h}
+$$
+
+Given $H=h$, If $N_2 = z$, we have
+$$
+N_1 = h-2z \\
+N_0 = n - h + z
+$$
+
+So there are
+$$
+\frac{n!}{(n-h+z)!(h-2z)!z!}
+$$
+ways to assign the couples to the three categories. After that, we need to specify which individuals reached the eleventy-first birthday. For the group of $N_1$, each couple have 2 choices, so there are $2^{h-2z}$. We don't need to specify the individuals for group of $N_0$ and $N_2$.
+
+So we have
+$$
+P(N_2 = z \mid H=h) = \frac{n!}{(n-h+z)!(h-2z)!z!} \frac{2^{h-2z}}{\binom{2n}{h}}
+$$
+
+This can be verified in the following way too. Since
+$$
+P(H=h) = \binom{2n}{h} p^h q^{2n-h}
+$$
+
+we have
+$$
+\begin{aligned}
+P(N_2 = z \mid H=h)
+&= \frac{P(N_0=n-h+z, N_1=h-2z, N_2 = z)}{P(H=h)} \\
+&= \frac{\frac{n!}{(n-h+z)!(h-2z)!z!} \cdot q^{2(n-h+z)} \cdot (2pq)^{h-2z} \cdot p^{2z}}{\binom{2n}{h} p^h q^{2n-h}} \\
+&= \frac{\frac{n!}{(n-h+z)!(h-2z)!z!} \cdot 2^{h-2z} p^{2z+h-2z} q^{2(n-h+z)+h-2z}}{\binom{2n}{h} p^h q^{2n-h}} \\
+&= \frac{\frac{n!}{(n-h+z)!(h-2z)!z!} \cdot 2^{h-2z} }{\binom{2n}{h}} \\
+&= \frac{n! \cdot 2^{h-2z}}{(n-h+z)!(h-2z)!z! \binom{2n}{h}}
+\end{aligned}
+$$
+
+(d)
+
+1. How many hobbits survive? This depends on $p$.
+2. Which hobbits survive, given that exactly $h$ survive? This does not depend on \(p\).
+
+(e)
+
+Let
+$$
+I_j=\mathbf 1_{\{\text{both hobbits in couple }j\text{ reach age 111}\}}
+$$
+
+We have
+$$
+\begin{aligned}
+\mathbb{E}[N_2 \mid H=h]
+&= \mathbb{E}[\sum_{j=1}^n I_j \mid H=h] \\
+&= n \mathbb{E}[I_j \mid H=h] \\
+&= n P(I_j \mid H=h)
+\end{aligned}
+$$
+
+We can interpret
+$$
+P(I_j = 1 \mid H=h)
+$$
+in this way.
+There are $2n$ hobbits, two of them are marked, we sample $h$ hobbits without replacement, find the probability that the two marked hobbits is sampled. The number of marked hobbits in the sample follows the Hypergeometric distribution $\operatorname{HGeom}(2,2n-2,h)$. So
+$$
+P(I_j = 1\mid H=h) = \frac{\binom{2}{2} \binom{2n-2}{h-2}}{\binom{2n}{h}}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\mathbb{E}[N_2 \mid H=h]
+&= n P(I_j \mid H=h) \\
+&= n \frac{\binom{2n-2}{h-2}}{\binom{2n}{h}} \\
+&= \frac{n \cdot (2n-2)! \cdot h! \cdot (2n-h)!}{(h-2)! \cdot (2n - h)! \cdot (2n)!} \\
+&= \frac{n \cdot (2n-2)! \cdot h(h-1) }{(2n)!} \\
+&= \frac{h(h-1) }{2(2n-1)} \\
+\end{aligned}
+$$
+
+### Q28
+
+There are $n$ stores in a shopping center, labeled from 1 to $n$. Let $X_i$ be the number of customers who visit store $i$ in a particular month, and suppose that $X_1,X_2,\ldots,X_n$ are i.i.d. with PMF $p(x) = P(X_i = x)$. Let $I \sim \operatorname{DUnif}(1,2,\ldots,n)$ be the label of a randomly chosen store, so $X_I$ is the number of customers at a randomly chosen store.
+
+(a) For $i \ne j$, find $P(X_i = X_j)$ in terms of a sum involving the PMF $p(x)$.
+
+(b) Find the joint PMF of $I$ and $X_I$. Are they independent?
+
+(c) Does $X_I$, the number of customers for a random store, have the same marginal distribution as $X_1$, the number of customers for store 1?
+
+(d) Let $J \sim \operatorname{DUnif}(1,2,\ldots,n)$ also be the label of a randomly chosen store, with $I$ and
+$J$ independent. Find $P(X_I = X_J)$ in terms of a sum involving the PMF $p(x)$. How does $P(X_I = X_J)$ compare to $P(X_i = X_j)$ for fixed $i,j$ with $i \ne j$?
+
+Answer:
+
+(a)
+
+For $i \ne j$
+$$
+\begin{aligned}
+P(X_i = X_j)
+&= \sum_{x=0}^\infty P(X_i = x, X_j=x) \\
+&= \sum_{x=0}^\infty P(X_i = x)P(X_j = x) \\
+&= \sum_{x=0}^\infty p(x)^2
+\end{aligned}
+$$
+
+(b)
+
+$I$ and $X_I$ are independent, this is because $X_1,X_2,\ldots,X_n$ are identically distributed. Knowing $I$ does not change the distribution of $X_I$.
+$$
+\begin{aligned}
+P(I=i, X_I=x)
+&= P(I=i, X_i=x) \\
+&= P(I=i)P(X_i = x) \\
+&= \frac{p(x)}{n}
+\end{aligned}
+$$
+For integer $i \in \{1,\ldots,n\}$ and $x \in \{0,1,2,\ldots\}$, otherwise 0.
+
+(c)
+
+$$
+P(X_I=x) = \sum_{i=1}^n P(I=i, X_I=x) = n \frac{p(x)}{n} = p(x)
+$$
+
+The distribution is the same to $X_i$.
+
+(d)
+
+$$
+\begin{aligned}
+P(X_I = X_J)
+&= \sum_{i=1}^n \sum_{j=1}^n P(X_i = X_j)P(I=i)P(J=j) \\
+&= \frac{1}{n^2} \sum_{i=1}^n \sum_{j=1}^n P(X_i = X_j) \\
+\end{aligned}
+$$
+
+There are $n^2$ possible pairs of $I,J$, among them there are $n$ pairs that $I=J$. Therefore,
+$$
+\begin{aligned}
+\frac{1}{n^2} \sum_{i=1}^n \sum_{j=1}^n P(X_i = X_j)
+&= \frac{1}{n^2} (n^2-n) \sum_{x=0}^\infty p(x)^2 + \frac{1}{n^2} n \cdot 1 \\
+&= (1 - \frac{1}{n}) \sum_{x=0}^\infty p(x)^2 + \frac{1}{n}
+\end{aligned}
+$$
+
+Let
+$$
+S = \sum_{x=0}^\infty p(x)^2
+$$
+
+We have
+$$
+P(X_i = X_j) = S \\
+P(X_I = X_J) = (1 - \frac{1}{n}) S + \frac{1}{n}
+$$
+
+They are not equal, when $n \to \infty$, they equal.
+
+### Q29
+
+Let $X$ and $Y$ be i.i.d. $\operatorname{Geom}(p)$, $L=\min(X,Y)$, and $M=\max(X,Y)$.
+
+(a) Find the joint PMF of $L$ and $M$. Are they independent?
+
+(b) Find the marginal distribution of $L$ in two ways: using the joint PMF, and using a story.
+
+(c) Find $\mathbb{E}[M]$.
+
+Hint: A quick way is to use (b) and the fact that $L+M= X+Y$.
+
+(d) Find the joint PMF of $L$ and $M−L$. Are they independent?
+
+Answer:
+
+(a)
+
+$L, M$ are dependent, since if we know the $M$, it will change the distribution of $X, Y$, and hence the distribution of $L$. For example, $P(L=3) \ne P(L=3 \mid M=2)$.
+
+When $l \lt m$, there are two mutually exclusive events $\{X=l, Y=m\}$ and $\{Y=l, X=m\}$ that compose $P(L=l, M=m)$, so we have
+$$
+\begin{aligned}
+P(L=l, M=m)
+&= P(X=l, Y=m) + P(Y=l,X=m) \\
+&= P(X=l)P(Y=m) + P(Y=l)P(X=m) \\
+&= q^{l+m}p^2 + q^{l+m}p^2 \\
+&= 2q^{l+m}p^2
+\end{aligned}
+$$
+
+When $l=m$,
+$$
+\begin{aligned}
+P(L=l, M=m)
+&= P(X=l, Y=m) \\
+&= P(X=l)P(Y=m) \\
+&= q^{l+m}p^2
+\end{aligned}
+$$
+
+When $l \gt m$, $P(L=l, M=m)=0$. Therefore,
+$$
+P(L=l, M=m) =
+\begin{cases}
+2q^{l+m}p^2 & \text{for $l \lt m$,} \\
+q^{l+m}p^2 & \text{for $l = m$,} \\
+0 & \text{otherwise.}
+\end{cases}
+$$
+
+(b)
+
+$$
+\begin{aligned}
+P(L=l)
+&= \sum_{m=l}^{\infty} = q^{2l}p^2 + \sum_{m=l+1}^\infty 2q^{l+m}p^2 \\
+&= q^{2l}p^2 + 2q^lp^2 \sum_{m=l+1}^\infty q^m \\
+&= q^{2l}p^2 + 2q^lp^2 (\frac{1}{1-q} - \frac{1-q^{l+1}}{1-q}) \\
+&= q^{2l}p^2 + 2q^lp^2 \frac{q^{l+1}}{1-q} \\
+&= q^{2l}p^2 + 2q^{2l+1}p \\
+&= q^{2l}p(p+2q) \\
+&= (q^2)^l (1-q^2) \\
+\end{aligned}
+$$
+
+Therefore, we have
+$$
+P(L) \sim \operatorname{Geom}(1-q^2)
+$$
+
+Imagine two independent sequence of Bernoulli trails running simultaneously, $L=l$ means any of then end up a successful trail at step $l+1$. That means none of them success before $l+1$, so the probability is $(q^2)^l$. At step $l+1$, any of them success is fine, so the complementary is none of them success, which is $1-q^2$. This end up with probability $(q^2)^l(1-q^2)$.
+
+(c)
+
+Since $L+M=X+Y$
+$$
+\begin{aligned}
+\mathbb{E}[M]
+&= \mathbb{E}[X+Y-L] \\
+&= \mathbb{E}[X] + \mathbb{E}[Y] - \mathbb{E}[L] \\
+&= \frac{2q}{p} - \frac{q^2}{1-q^2}
+\end{aligned}
+$$
+
+(d)
+
+$$
+\begin{aligned}
+P(L=l, M-L=d)
+&= P(L=l, M=d+l) \\
+&=
+\begin{cases}
+2q^{2l+d}p^2 & \text{for $0 \le l$ and $d \gt 0$,} \\
+q^{2l+d}p^2 & \text{for $0 \le l$ and $d = 0$,} \\
+0 & \text{otherwise.}
+\end{cases}
+\end{aligned}
+$$
+
+### Q30
+
+Let $X,Y$ have the joint CDF
+$$
+F(x,y) = 1 − e^{−x} − e^{−y} + e^{−(x+y+ \theta x y)},
+$$
+for $x \gt 0,y \gt 0$ (and $F(x,y) = 0$ otherwise), where the parameter $\theta$ is in $[0,1]$.
+
+(a) Find the joint PDF of $X,Y$. For which values of $\theta$ (if any) are they independent?
+
+(b) Explain why we require $\theta$ to be in $[0,1]$.
+
+(c) Find the marginal PDFs of $X$ and $Y$ by working directly from the joint PDF from (a). When integrating, do not use integration by parts or computer assistance; rather, pattern-match to facts we know about moments of famous distributions.
+
+(d) Find the marginal CDFs of $X$ and $Y$ by working directly from the joint CDF.
+
+Answer:
+
+(a)
+
+$$
+\begin{aligned}
+f(x,y)
+&= \frac{\partial^2}{\partial x \partial y} 1 − e^{−x} − e^{−y} + e^{−(x+y+ \theta x y)} \\
+&= \frac{d}{dy} \left( e^{-x} -(1+\theta y) e^{−(x+y+ \theta x y)} \right) \\
+\end{aligned}
+$$
+
+Let
+$$
+u=-(1+\theta y) \\
+v=e^{−(x+y+ \theta x y)}
+$$
+so
+$$
+u'= -\theta \\
+v'= -(1+\theta x)e^{−(x+y+ \theta x y)}
+$$
+
+So
+$$
+\begin{aligned}
+f(x,y)
+&= \frac{d}{dy} \left( e^{-x} -(1+\theta y) e^{−(x+y+ \theta x y)} \right) \\
+&= -\theta e^{−(x+y+ \theta x y)} +(1+\theta y)(1+\theta x)e^{−(x+y+ \theta x y)} \\
+&= e^{−(x+y+ \theta x y)}((1+\theta y)(1+\theta x) - \theta)
+\end{aligned}
+$$
+
+If $\theta = 0$, we end up with $f(x,y) = e^{-x} e^{-y}$, which makes $X,Y$ independent.
