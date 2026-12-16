@@ -2044,4 +2044,243 @@ f(x,y)
 \end{aligned}
 $$
 
-If $\theta = 0$, we end up with $f(x,y) = e^{-x} e^{-y}$, which makes $X,Y$ independent.
+To find how $\theta$ make $X,Y$ independent if possible, we can look at the CDFs.
+$$
+\begin{aligned}
+F_X(x)
+&= \lim_{y \to \infty} F_{X,Y}(x, y) \\
+&= \lim_{y \to \infty} \left( 1 − e^{−x} − e^{−y} + e^{−(x+y+ \theta x y)} \right) \\
+&= 1 - e^{-x}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+F_Y(y)
+&= \lim_{x \to \infty} F_{X,Y}(x, y) \\
+&= \lim_{x \to \infty} \left( 1 − e^{−x} − e^{−y} + e^{−(x+y+ \theta x y)} \right) \\
+&= 1 - e^{-y}
+\end{aligned}
+$$
+
+If $X, Y$ are independent, we have
+$$
+F_{X,Y}(x,y) = F_X(x) F_Y(y)
+$$
+
+Solve the following equation to find the $\theta$.
+$$
+\begin{aligned}
+1 − e^{−x} − e^{−y} + e^{−(x+y+ \theta x y)}
+&= (1 - e^{-x}) (1 - e^{-y}) \\
+&= 1 - e^{-y} - e^{-x} + e^{-(x+y)}
+\end{aligned}
+$$
+
+So we have
+$$
+X \perp Y \iff \theta=0.
+$$
+
+(b)
+
+To ensure
+$$
+\lim_{x \to \infty, y \to \infty} F_{X,Y}(x,y) = 1
+$$
+$\theta$ must not be negative.
+
+Also we need $f_{X,Y}(x,y) \ge 0$.
+$$
+f_{X,Y}(x,y) = e^{−(x+y+ \theta x y)}((1+\theta y)(1+\theta x) - \theta)
+$$
+So we need
+$$
+\begin{aligned}
+(1+\theta y)(1+\theta x) - \theta \ge 0
+&\iff 1 + \theta y + \theta x + \theta^2 xy - \theta \ge 0 \\
+\end{aligned}
+$$
+We already have $\theta y, \theta x, \theta^2 xy$ non negative. When both $x, y$ approach 0, we need
+$$
+1 - \theta \ge 0
+$$
+So we have $0 \le \theta \le 1$.
+
+(c)
+
+$$
+\begin{aligned}
+f_X(x)
+&= \int_0^\infty f_{X,Y}(x,y) \,dy \\
+&= \int_0^\infty e^{−(x+y+ \theta x y)}((1+\theta y)(1+\theta x) - \theta) \,dy \\
+&= \int_0^\infty e^{-x} e^{-y-\theta xy} (1+\theta x - \theta + \theta(1+\theta x)y) \,dy \\
+&= e^{-x} \int_0^\infty e^{-y-\theta xy} (1+\theta x - \theta + \theta(1+\theta x)y) \,dy \\
+&= e^{-x} \left( \int_0^\infty e^{-y-\theta xy} (1+\theta x) \,dy + \int_0^\infty e^{-y-\theta xy} (- \theta + \theta(1+\theta x)y) \,dy \right)
+\end{aligned}
+$$
+
+Let $\lambda = 1+\theta x$, we have
+$$
+\int_0^\infty e^{-y-\theta xy} (1+\theta x) \,dy = \int_0^\infty \lambda e^{-\lambda y} \,dy = 1
+$$
+
+$$
+\begin{aligned}
+\int_0^\infty e^{-y-\theta xy} (- \theta + \theta(1+\theta x)y) \,dy
+&= \int_0^\infty e^{-\lambda y} (- \theta + \theta \lambda y) \,dy \\
+&= -\theta \int_0^\infty e^{-\lambda y} \,dy + \theta \int_0^\infty e^{-\lambda y} \lambda y \,dy \\
+&= -\theta \frac{1}{\lambda} + \theta \int_0^\infty e^{-\lambda y} \lambda y \,dy \\
+\end{aligned}
+$$
+
+Note that
+$$
+\int_0^\infty e^{-\lambda y} \lambda y \,dy = \mathbb{E}[Y]
+$$
+where $Y \sim \operatorname{Expo}(\lambda)$. So it equals to $1/\lambda$.
+
+$$
+\begin{aligned}
+f_X(x)
+&= e^{-x} \left( \int_0^\infty e^{-y-\theta xy} (1+\theta x) \,dy + \int_0^\infty e^{-y-\theta xy} (- \theta + \theta(1+\theta x)y) \,dy \right) \\
+&= e^{-x}(1 -\theta \frac{1}{\lambda} + \theta \frac{1}{\lambda}) \\
+&= e^{-x}
+\end{aligned}
+$$
+
+By symmetry, we have $f_Y(y) = e^{-y}$.
+
+(d)
+
+See the marginal CDF in part (a).
+
+## 2D LOTUS
+
+### Q31
+
+Let $X$ and $Y$ be i.i.d. $\operatorname{Unif}(0,1)$. Find the standard deviation of the distance between
+$X$ and $Y$.
+
+Answer:
+
+Let $D=|X-Y|$, we have
+$$
+\begin{aligned}
+\mathbb{E}[D]
+&= \int_0^1 \int_0^1 |x-y| \,dx \,dy \\
+&= \int_0^1 \int_0^y (y-x) \,dx \,dy + \int_0^1 \int_y^1 (x-y) \,dx \,dy \\
+&= \int_0^1 (y^2 - \frac{y^2}{2}) \,dy + \int_0^1 (\frac{1-y^2}{2} -y + y^2) \,dy \\
+&= \frac{1}{2} \int_0^1 y^2 \,dy + \frac{1}{2} \int_0^1 (1-y)^2 \,dy \\
+&= \frac{1}{2} \frac{1}{3} + \frac{1}{2}\frac{1}{3} \\
+&= \frac{1}{3}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[D^2]
+&= \int_0^1 \int_0^1 (x-y)^2 \,dx \,dy \\
+&= \int_0^1 \left( \frac{(x-y)^3}{3} \Big|_0^1 \right) \,dy \\
+&= \int_0^1 \left( \frac{(x-y)^3}{3} \Big|_0^1 \right) \,dy \\
+&= \int_0^1 \left( \frac{(1-y)^3 + y^3}{3} \right) \,dy \\
+&= \frac{1}{3} \left( \int_0^1 (1-y)^3 \,dy + \int_0^1 y^3 \,dy \right) \\
+&= \frac{1}{3} (\frac{1}{4} + \frac{1}{4}) \\
+&= \frac{1}{6}
+\end{aligned}
+$$
+
+So
+$$
+\operatorname{Var}(D) = \mathbb{E}[D^2] - (\mathbb{E}[D])^2 = \frac{1}{6} - \frac{1}{9} = \frac{1}{18}
+$$
+
+$$
+\operatorname{SD}(D) = \sqrt{\operatorname{Var}(D)} = \frac{\sqrt{2}}{6}.
+$$
+
+### Q32
+
+Let $X,Y$ be i.i.d. $\operatorname{Expo}(\lambda)$. Find $\mathbb{E}[|X−Y|]$ in two different ways:
+
+(a) using 2D LOTUS and (b) using the memoryless property without any calculus.
+
+Answer:
+
+(a)
+
+By 2D LOTUS we have:
+$$
+\begin{aligned}
+\mathbb{E}[|X−Y|]
+&= \int_0^\infty \int_0^\infty |x-y| \lambda^2 e^{-\lambda (x+y)} \,dx \,dy \\
+&= \int_0^\infty \int_0^y (y-x) \lambda^2 e^{-\lambda (x+y)} \,dx \,dy + \int_0^\infty \int_y^\infty (x-y) \lambda^2 e^{-\lambda (x+y)} \,dx \,dy \\
+&= 2 \int_0^\infty \int_0^y (y-x) \lambda^2 e^{-\lambda (x+y)} \,dx \,dy \\
+&= 2 \lambda^2 \int_0^\infty \int_0^y (y-x) e^{-\lambda (x+y)} \,dx \,dy \\
+&= 2 \lambda^2 \int_0^\infty \left( \int_0^y y e^{-\lambda (x+y)} \,dx  - \int_0^y x e^{-\lambda (x+y)} \,dx \right) \,dy \\
+&= 2 \lambda^2 \int_0^\infty \left( y e^{-\lambda y} \int_0^y e^{-\lambda x} \,dx  - e^{-\lambda y} \int_0^y x e^{-\lambda x} \,dx \right) \,dy \\
+&= 2 \lambda^2 \int_0^\infty \left( y e^{-\lambda y} \frac{1-e^{-\lambda y}}{\lambda}  - e^{-\lambda y} \frac{1}{\lambda^2}(1-e^{-\lambda y} - \lambda y e^{-\lambda y}) \right) \,dy \\
+&= 2 \int_0^\infty \left( \lambda y e^{-\lambda y} (1-e^{-\lambda y})  - e^{-\lambda y} (1-e^{-\lambda y} - \lambda y e^{-\lambda y}) \right) \,dy \\
+&= 2 \int_0^\infty \left( \lambda ye^{-\lambda y}-e^{-\lambda y}+e^{-2\lambda y} \right) \,dy \\
+&= 2 \mathbb{E}[Y] - \frac{2}{\lambda} + \frac{2}{2 \lambda} \\
+&= \frac{1}{\lambda}
+\end{aligned}
+$$
+
+(b)
+
+We know that $\min(X,Y) \sim \operatorname{Expo}(2\lambda)$, and $\max(X,Y) = T_1 + T2$, where $T_1 \sim \operatorname{Expo}(2 \lambda)$, $T_2 \sim \operatorname{Expo}(\lambda)$. Therefore,
+$$
+\begin{aligned}
+\mathbb{E}[|X−Y|]
+&= \mathbb{E}[\max(X,Y)] - \mathbb{E}[\min(X,Y)] \\
+&= \frac{1}{2 \lambda} + \frac{1}{\lambda} - \frac{1}{2\lambda} \\
+&= \frac{1}{\lambda}
+\end{aligned}
+$$
+
+### Q33
+
+Alice walks into a post office with 2 clerks. Both clerks are in the midst of serving customers, but Alice is next in line. The clerk on the left takes an $\operatorname{Expo}(\lambda_1)$ time to serve a customer, and the clerk on the right takes an $\operatorname{Expo}(\lambda_2)$ time to serve a customer. Let $T$ be the amount of time Alice has to wait until it is her turn.
+
+(a) Write down expressions for the mean and variance of $T$, in terms of double integrals (which you do not need to evaluate).
+
+(b) Find the distribution, mean, and variance of $T$, without using calculus.
+
+Answer
+
+(a)
+
+Let $X, Y$ be the remaining service time of clerks respectively. So we have $T=\min(X,Y)$.
+
+$$
+\begin{aligned}
+\mathbb{E}[T]
+&= \int_0^\infty \int_0^\infty \min(x,y) f_{X,Y}(x,y) \,dx \,dy \\
+&= \int_0^\infty \int_0^\infty \min(x,y) \lambda_1 \lambda_2 e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy \\
+&= \lambda_1 \lambda_2 \left( \int_0^\infty \int_0^y x e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy + \int_0^\infty \int_y^\infty y e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy \right) \\
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[T^2]
+&= \int_0^\infty \int_0^\infty \min(x,y)^2 f_{X,Y}(x,y) \,dx \,dy \\
+&= \int_0^\infty \int_0^\infty \min(x,y)^2 \lambda_1 \lambda_2 e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy \\
+&= \lambda_1 \lambda_2 \left( \int_0^\infty \int_0^y x^2 e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy + \int_0^\infty \int_y^\infty y^2 e^{-\lambda_1 x - \lambda_2 y} \,dx \,dy \right) \\
+\end{aligned}
+$$
+
+$$
+\operatorname{Var}(T) = \mathbb{E}[T^2] - (\mathbb{E}[T])^2
+$$
+
+(b)
+
+Since $\min(X,Y) \sim \operatorname{Expo}(\lambda_1 + \lambda_2)$, so
+$$
+\mathbb{E}[T] = \frac{1}{\lambda_1 + \lambda_2}
+$$
+$$
+\operatorname{Var}(T) = \frac{1}{(\lambda_1 + \lambda_2)^2}
+$$
