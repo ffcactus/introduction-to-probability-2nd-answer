@@ -56,6 +56,11 @@ $$
 
 ### Integration by Parts
 
+Solve the equation like this:
+$$
+\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du.
+$$
+
 Recall the product rules:
 $$
 \frac{d}{dx}[u(x)v(x)]=u'(x)v(x)+u(x)v'(x).

@@ -2284,3 +2284,251 @@ $$
 $$
 \operatorname{Var}(T) = \frac{1}{(\lambda_1 + \lambda_2)^2}
 $$
+
+### Q34
+
+Let $(X,Y)$ be a uniformly random point in the triangle in the plane with vertices $(0,0),(0,1),(1,0)$. Find $\operatorname{Cov}(X,Y)$. (Exercise 18 is about joint, marginal, and conditional PDFs in this setting.)
+
+Answer:
+
+$$
+\operatorname{Cov}(X,Y) = \mathbb{E}[XY] - \mathbb{E}[X] \mathbb{E}[Y]
+$$
+
+From result of exercise 18, we know that the joint PDF is
+$$
+f_{X,Y}(x,y)=
+\begin{cases}
+2,&0<x<1,\quad 0<y<1-x,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+The marginal PDF of $X$ and $Y$ is:
+$$
+f_X(x) = 2-2x
+$$
+$$
+f_Y(y) = 2-2y
+$$
+
+So we have
+$$
+\begin{aligned}
+\mathbb{E}[XY]
+&= \int_0^1 \int_0^{1-x} 2xy \,dy \,dx \\
+&= \int_0^1 2x \int_0^{1-x} y \,dy \,dx \\
+&= \int_0^1 2x \int_0^{1-x} y \,dy \,dx \\
+&= \int_0^1 x (1-x)^2 \,dx
+\end{aligned}
+$$
+
+Let
+$$
+u=x, \qquad dv = (1-x)^2dx
+$$
+we have
+$$
+du = dx, \qquad v= -\frac{(1-x)^3}{3}
+$$
+
+$$
+\begin{aligned}
+\int_0^1 x (1-x)^2 \,dx
+&= \int_0^1u \,dv \\
+&= uv - \int_0^1 v \,du \\
+&= - \frac{x(1-x)^3}{3} \Big|_0^1 + \frac{1}{3}\int_0^1 (1-x)^3 dx \\
+&= \frac{1}{3} \left( -\frac{(1-x)^4}{4} \Big|_0^1\right) \\
+&= \frac{1}{3} \frac{1}{4} \\
+&= \frac{1}{12}
+\end{aligned}
+$$
+
+So $\mathbb{E}[XY] = \frac{1}{12}$
+
+$$
+\begin{aligned}
+\mathbb{E}[X]
+&= \int_0^1 x(2 - 2x) \,dx \\
+&= 2 \int_0^1 (x - x^2) \,dx \\
+&= 2 \int_0^1 x \,dx - 2 \int_0^1 x^2 \,dx \\
+&= 1 - \frac{2}{3} \\
+&= \frac{1}{3}
+\end{aligned}
+$$
+
+By symmetry, $\mathbb{E}[X] = \frac{1}{3}1$
+
+Therefore,
+$$
+\operatorname{Cov}(X,Y) = \mathbb{E}[XY] - \mathbb{E}[X] \mathbb{E}[Y] = \frac{1}{12} - \frac{1}{3}\frac{1}{3} = -\frac{1}{36}
+$$
+
+### Q35
+
+A random point is chosen uniformly in the unit disk $\{(x,y): x^2 + y^2 \le 1\}$. Let $R$ be its distance from the origin.
+
+(a) Find $\mathbb{E}(R)$ using 2D LOTUS.
+
+Hint: To do the integral, convert to polar coordinates (see the math appendix).
+
+(b) Find the CDFs of $R^2$ and of $R$ without using calculus, using the fact that for a Uniform distribution on a region, probability within that region is proportional to area. Then get the PDFs of $R^2$ and of $R$, and find $\mathbb{E}(R)$ in two more ways: using the definition of expectation, and using a 1D LOTUS by thinking of $R$ as a function of $R^2$.
+
+Answer:
+
+(a)
+
+$$
+\begin{aligned}
+\mathbb{E}[R]
+&= \iint_D \sqrt{x^2 + y^2} f_{X,Y}(x,y) \,dx \,dy
+&= \frac{1}{\pi}\iint_D \sqrt{x^2 + y^2} \,dx \,dy
+\end{aligned}
+$$
+for $D=\{(x,y):x^2+y^2\le 1\}$.
+
+Transformed to polar coordinate we have
+$$
+\begin{aligned}
+\mathbb{E}[R]
+&= \frac{1}{\pi} \int_0^{2\pi} \int_0^1 r^2 \,dr \,d\theta \\
+&= \frac{1}{\pi} \int_0^{2\pi} \frac{1}{3} \,d\theta \\
+&= \frac{2}{3}
+\end{aligned}
+$$
+
+(b)
+
+$$
+\begin{aligned}
+F_{R^2}(x)
+&= P(R \le \sqrt{x}) \\
+&= \frac{\text{the area of the disk with radius $\sqrt{x}$}}{\text{the area of the disk with radius 1}} \\
+&= \frac{\pi x}{\pi} \\
+&= x
+\end{aligned}
+$$
+for $0 \le x \le 1$.
+
+$$
+\begin{aligned}
+F_{R}(x)
+&= P(R \le x) \\
+&= \frac{\text{the area of the disk with radius $x$}}{\text{the area of the disk with radius 1}} \\
+&= \frac{\pi x^2}{\pi} \\
+&= x^2
+\end{aligned}
+$$
+for $0 \le x \le 1$.
+
+$$
+\begin{aligned}
+f_{R^2}(x) = 1
+\end{aligned}
+$$
+for $0 \le x \le 1$.
+
+$$
+\begin{aligned}
+f_{R}(x) = 2x
+\end{aligned}
+$$
+for $0 \le x \le 1$.
+
+By definition of expectation
+$$
+\mathbb{E}[R] = \int_0^1 r 2r \,dr = \frac{2}{3}
+$$
+
+Or by taking $R=\sqrt{R^2}$, we have
+$$
+\mathbb{E}[R] = \int_0^1 \sqrt{r} \,dr = \frac{2}{3} \left[r^{\frac{3}{2}}\right]_0^1 = \frac{2}{3}
+$$
+
+### Q36
+
+Let $X$ and $Y$ be discrete r.v.s.
+
+(a) Use 2D LOTUS (without assuming linearity) to show that $\mathbb{E}[X+Y] = \mathbb{E}[X]+\mathbb{E}[Y]$.
+
+(b) Now suppose that $X$ and $Y$ are independent. Use 2D LOTUS to show that they are uncorrelated, i.e., $\mathbb{E}[XY] = \mathbb{E}[X] \mathbb{E}[Y]$.
+
+Answer:
+
+(a)
+By 2D LOTUS, we have
+$$
+\begin{aligned}
+\mathbb{E}[X+Y]
+&= \sum_x \sum_y (x+y) P(X=x, Y=y) \\
+&= \sum_x \sum_y (xP(X=x, Y=y) + yP(X=x, Y=y)) \\
+&= \sum_x \sum_y xP(X=x, Y=y) + \sum_x \sum_y yP(X=x, Y=y) \\
+&= \sum_x xP(X=x) + \sum_y yP(Y=y) \\
+&= \mathbb{E}[X]+\mathbb{E}[Y]
+\end{aligned}
+$$
+
+(b)
+$$
+\begin{aligned}
+\mathbb{E}[XY]
+&= \sum_x \sum_y xy P(X=x, Y=y) \\
+&= \sum_x \sum_y xP(X=x) yP(Y=y) \\
+&= \sum_y \sum_x xP(X=x) yP(Y=y) \\
+&= \sum_y yP(Y=y) \mathbb{E}[X] \\
+&= \mathbb{E}[X] \mathbb{E}[Y]
+\end{aligned}
+$$
+
+### Q37
+
+Let $X$ and $Y$ be i.i.d. continuous random variables with PDF $f$, mean $\mu$, and variance $\sigma^2$. We know that the expected squared distance of $X$ from its mean is $\sigma^2$, and likewise for $Y$; this problem is about the expected squared distance of $X$ from $Y$.
+
+(a) Use 2D LOTUS to express $\mathbb{E}[(X−Y)^2]$ as a double integral.
+
+(b) By expanding $(x−y)^2=x^2−2xy+ y^2$
+show that
+$$
+\mathbb{E}[(X−Y)^2] = 2\sigma^2
+$$
+and evaluating the double integral from (a).
+
+(c) Give an alternative proof of the result from (b), based on the trick of adding and
+subtracting µ:
+$$
+(X−Y)^2 = (X−\mu + \mu−Y)^2 = (X−\mu)^2−2(X−\mu)(Y−\mu) + (Y−\mu)^2.
+$$
+
+Answer:
+
+(a)
+
+$$
+\mathbb{E}[(X−Y)^2] = \iint_{\mathbb{R}^2} (x-y)^2 f_{X,Y}(x,y) \,dx \,dy = \iint_{\mathbb{R}^2} (x-y)^2 f(x)f(y) \,dx \,dy
+$$
+
+(b)
+$$
+\begin{aligned}
+\mathbb{E}[(X−Y)^2]
+&= \iint_{\mathbb{R}^2} (x-y)^2 f(x)f(y) \,dx \,dy \\
+&= \iint_{\mathbb{R}^2} (x^2 -2xy +y^2) f(x)f(y) \,dx \,dy \\
+&= \iint_{\mathbb{R}^2} x^2 f(x)f(y) \,dx \,dy - \iint_{\mathbb{R}^2} 2xy f(x)f(y) \,dx \,dy + \iint_{\mathbb{R}^2} y^2 f(x)f(y) \,dx \,dy \\
+&= \int f(y)(\sigma^2+\mu^2) \,dy - \int2yf(y) \mu \,dy + \int f(x) (\sigma^2+\mu^2) \,dx \\
+&= (\sigma^2+\mu^2) \int f(y) \,dy - 2 \mu^2 + (\sigma^2+\mu^2) \int f(x) \,dx \\
+&= (\sigma^2+\mu^2) - 2 \mu^2 + (\sigma^2+\mu^2) \\
+&= 2 \sigma^2
+\end{aligned}
+$$
+
+(c)
+$$
+\begin{aligned}
+\mathbb{E}[(X−Y)^2]
+&= \mathbb{E}[(X−\mu + \mu−Y)^2] \\
+&= \mathbb{E}[(X−\mu)^2−2(X−\mu)(Y−\mu) + (Y−\mu)^2] \\
+&= \mathbb{E}[(X−\mu)^2] - 2\mathbb{E}[(X−\mu)(Y−\mu)] + \mathbb{E}[(Y−\mu)^2] \\
+&= \sigma^2 - 2\mathbb{E}[X−\mu]\mathbb{E}[Y−\mu] + \sigma^2 \\
+&= 2\sigma^2
+\end{aligned}
+$$
