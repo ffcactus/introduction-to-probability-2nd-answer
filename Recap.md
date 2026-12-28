@@ -162,7 +162,7 @@ $$
 $$
 
 $$
-\operatorname{Var}
+\operatorname{Var} = np(1−p)
 $$
 
 $$
@@ -506,3 +506,16 @@ A process of arrivals in continuous time is called a Poisson process with rate $
 1. The number of arrivals that occur in an interval of length $t$ is a $\operatorname{Pois}(\lambda t)$ random variable.
 
 2. The numbers of arrivals that occur in disjoint intervals are independent of each other. For example, the numbers of arrivals in the intervals $(0,10),[10,12)$, and $[15,\infty)$ are independent.
+
+## Common Checklist
+
+### Random Variable VS. Ordinary Algebra
+
+1. Am I manipulating the realized values? → Ordinary algebra.
+2. Am I taking expectations? → Check linearity.
+3. Am I calculating variance? → Check covariance.
+4. Am I multiplying probabilities? → Check independence.
+5. Am I substituting random variables? → Distinguish equality from equality in distribution.
+
+
+

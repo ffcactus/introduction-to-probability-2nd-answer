@@ -2532,3 +2532,888 @@ $$
 &= 2\sigma^2
 \end{aligned}
 $$
+
+## Covariance
+
+### Q38
+
+Let $X$ and $Y$ be r.v.s. Is it correct to say 
+
+“$\max(X,Y) + \min(X,Y) = X+Y$”? 
+
+Is it correct to say 
+
+“$\operatorname{Cov}(\max(X,Y),\min(X,Y)) = \operatorname{Cov}(X,Y)$ since either the max is $X$ and
+the min is $Y$ or vice versa, and covariance is symmetric”? 
+
+Explain.
+
+Answer:
+
+It is correct to say $\max(X,Y) + \min(X,Y) = X+Y$ because it holds for every realization of $X,Y$.
+
+Be by definition of covariance, we have
+$$
+\begin{aligned}
+\operatorname{Cov}(\max(X,Y),\min(X,Y))
+&=\mathbb{E}[\max(X,Y) \min(X,Y)] - \mathbb{E}[\max(X,Y)]\mathbb{E}[\min(X,Y)] \\
+&= \mathbb{E}[XY] - \mathbb{E}[\max(X,Y)]\mathbb{E}[\min(X,Y)] \\
+\end{aligned}
+$$
+
+$$
+\operatorname{Cov}(X,Y) = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y]
+$$
+
+So we need to compare $\mathbb{E}[\max(X,Y)]\mathbb{E}[\min(X,Y)]$ and $\mathbb{E}[X]\mathbb{E}[Y]$.
+
+Suppose $X$ and $Y$ can only take two values, 1 and -1, each with 50% probability. We have $\mathbb{E}[X]\mathbb{E}[Y] = 0$, since $\mathbb{E}[X]=0$. But
+
+$$
+\begin{aligned}
+\mathbb{E}[\min(X,Y)]
+&= \sum_x \sum_y \min(x,y) P(X=x)P(Y=y) \\
+&= \min(1,2) \cdot 0.25 + \min(1,-2) \cdot 0.25 + \min(-1,2) \cdot 0.25 + \min(-1,-2) \cdot 0.25 \\
+&= 1 \cdot 0.25 + (-2) \cdot 0.25 +(-1) \cdot 0.25 + (-2) \cdot 0.25 \\
+&= -1
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[\max(X,Y)]
+&= \sum_x \sum_y \max(x,y) P(X=x)P(Y=y) \\
+&= \max(1,2) \cdot 0.25 + \max(1,-2) \cdot 0.25 + \max(-1,2) \cdot 0.25 + \max(-1,-2) \cdot 0.25 \\
+&= 2 \cdot 0.25 + 1 \cdot 0.25 + 2 \cdot 0.25 + (-1) \cdot 0.25 \\
+&= 1
+\end{aligned}
+$$
+
+$$
+\mathbb{E}[\max(X,Y)]\mathbb{E}[\min(X,Y)] \ne \mathbb{E}[X]\mathbb{E}[Y]
+$$
+
+Therefore,
+$$
+\operatorname{Cov}(\max(X,Y),\min(X,Y)) \ne \operatorname{Cov}(X,Y)
+$$
+
+### Q39
+
+Two fair, six-sided dice are rolled (one green and one orange), with outcomes $X$ and $Y$ for the green die and the orange die, respectively.
+
+(a) Compute the covariance of $X+Y$ and $X−Y$.
+
+(b) Are $X+Y$ and $X−Y$ independent?
+
+Answer:
+
+(a)
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X+Y,X-Y)
+&= \mathbb{E}[X^2 - Y^2] - \mathbb{E}[X+Y]\mathbb{E}[X-Y] \\
+&= \mathbb{E}[X^2] - \mathbb{E}[Y^2] - (\mathbb{E}[X] + \mathbb{E}[Y])(\mathbb{E}[X] - \mathbb{E}[Y]) \\
+&= \mathbb{E}[X^2] - \mathbb{E}[Y^2] - ((\mathbb{E}[X])^2 - (\mathbb{E}[Y])^2) \\
+&= \operatorname{Var}(X) - \operatorname{Var}(Y) \\
+&= 0
+\end{aligned}
+$$
+
+(b)
+
+There are not independent, if $X+Y=12$, we know $X-Y=0$.
+
+### Q40
+
+Let $X$ and $Y$ be i.i.d. $\operatorname{Unif}(0,1)$.
+
+(a) Compute the covariance of $X+Y$ and $X−Y$.
+
+(b) Are $X+Y$ and $X−Y$ independent?
+
+Answer:
+
+(a)
+
+From the result of Q39 (a), we know that if $\operatorname{Var}(X) = \operatorname{Var}(Y)$, we have
+$\operatorname{Cov}(X+Y,X-Y) = 0$. So the result is 0.
+
+(b)
+
+Intuitively, knowing that the sum is close to 2 restricts the possible values of the difference to a small interval around 0.
+
+### Q41
+
+Let $X$ and $Y$ be standardized r.v.s (i.e., marginally they each have mean $0$ and
+variance $1$) with correlation $\rho \in (−1,1)$. Find $a,b,c,d$ (in terms of $\rho$) such that $Z=aX+bY$ and $W=cX+dY$ are uncorrelated but still standardized.
+
+Answer:
+
+#### Solution 1
+
+We need to meet the following requirements:
+$$
+\begin{aligned}
+\operatorname{Cov}(Z,W)
+&= \mathbb{E}[ZW] - \mathbb{E}[Z]\mathbb{E}[W] \\
+&= \mathbb{E}[acX^2 + (ad+bc)XY + bdY^2] - \mathbb{E}[aX+bY] \mathbb{E}[cX+dY] \\
+&= ac\mathbb{E}[X^2] + (ad+bc)\mathbb{E}[XY] + bd\mathbb{E}[Y^2] - ac(\mathbb{E}[X])^2 - (ad+bc)\mathbb{E}[X]\mathbb{E}[Y] - bd(\mathbb{E}[Y])^2 \\
+&= ac\operatorname{Var}[X] + (ad+bc)\operatorname{Cov}(X,Y) + bd\operatorname{Var}[Y] \\
+&= ac + bd + (ad+bc) \rho \sqrt{\operatorname{Var}[X]\operatorname{Var}[Y]} \\
+&= ac + bd + (ad+bc) \rho \\
+&= 0
+\end{aligned}
+$$
+
+Since $\mathbb{E}[X] = \mathbb{E}[Y] = 0$, by linearity, we have $\mathbb{E}[Z] = \mathbb{E}[W] = 0$, it does not provide any restriction on $a,b,c,d$.
+
+$$
+\begin{aligned}
+\operatorname{Var}(Z)
+&= \mathbb{E}[Z^2] - (\mathbb{E}[Z])^2 \\
+&= a^2\mathbb{E}[X^2] + 2ab\mathbb{E}[XY] + b^2\mathbb{E}[Y^2] - (a\mathbb{E}[X]+b\mathbb{E}[Y])^2 \\
+&= a^2\mathbb{E}[X^2] + 2ab\mathbb{E}[XY] + b^2\mathbb{E}[Y^2] - a^2(\mathbb{E}[X])^2 - 2ab\mathbb{E}[X]\mathbb{E}[Y] - b^2(\mathbb{E}[Y])^2 \\
+&= a^2\operatorname{Var}[X] + b^2\operatorname{Var}[Y] + 2ab \operatorname{Cov}(X,Y)\\
+&= a^2+b^2 + 2ab\rho \\
+&=1
+\end{aligned}
+$$
+
+Similarity, we need $c^2+d^2 + 2cd\rho=1$. Therefore, the equations set is
+$$
+\begin{cases}
+ac + bd + (ad+bc) \rho = 0 \\
+a^2+b^2 + 2ab\rho = 1 \\
+c^2+d^2 + 2cd\rho = 1 \\
+\end{cases}
+$$
+
+By the result from Q39 and Q40, we can let $a=b, c=-d$, then we have
+$$
+\begin{cases}
+0 = 0 \\
+2a^2 + 2a^2p = 1 \\
+2c^2 -2c^2 \rho = 1 \\
+\end{cases}
+$$
+
+So
+$$
+a=b=\sqrt{\frac{1}{2(1+\rho)}}
+$$
+
+$$
+c=-d=\sqrt{\frac{1}{2(1-\rho)}}
+$$
+
+Since we have $\rho \in (−1,1)$, $a,b,c,d$ exists.
+
+#### Solution 2
+
+We have
+$$
+\begin{bmatrix} Z \\ W \end{bmatrix} = 
+\begin{bmatrix} a & b \\ c & d \end{bmatrix}
+\begin{bmatrix} X \\ Y \end{bmatrix}
+$$
+
+Let
+$$
+\mathbf R =\begin{bmatrix} X \\ Y \end{bmatrix}
+$$
+
+$$
+\mathbf S =\begin{bmatrix} Z \\ W \end{bmatrix}
+$$
+
+$$
+A=\begin{bmatrix} a & b \\ c & d \end{bmatrix}
+$$
+
+__How Matrix $A$ changes the expectation and covariance__
+
+Let
+$$
+\boldsymbol\mu_{\mathbf R} = \mathbb E[\mathbf R]
+$$
+
+We have
+$$
+\Sigma_{\mathbf R}
+=\mathbb E[(\mathbf R-\boldsymbol\mu_{\mathbf R})
+(\mathbf R-\boldsymbol\mu_{\mathbf R})^\top].
+$$
+
+Check the changes to the expectation. By the linearity of expectation we have
+$$
+\boldsymbol\mu_{\mathbf S}
+=\mathbb E[A\mathbf R]
+=A \boldsymbol\mu_{\mathbf R}.
+$$
+
+Check the changes to the covariance. First, observe that
+$$
+\begin{aligned}
+\mathbf S - \boldsymbol\mu_{\mathbf S}
+&= A \mathbf R - A \boldsymbol\mu_{\mathbf R} \\
+&= A (\mathbf R - \boldsymbol\mu_{\mathbf R}) \\
+\end{aligned}
+$$
+
+By the definition of covariance, we have
+$$
+\begin{aligned}
+\Sigma_{\mathbf S}
+&=\mathbb E[(\mathbf S-\boldsymbol\mu_{\mathbf S})
+(\mathbf S-\boldsymbol\mu_{\mathbf S})^\top]\\
+&=\mathbb E[A(\mathbf R-\boldsymbol\mu_{\mathbf R})
+(A(\mathbf R-\boldsymbol\mu_{\mathbf R}))^\top]\\
+&=\mathbb E[A(\mathbf R-\boldsymbol\mu_{\mathbf R})
+(\mathbf R-\boldsymbol\mu_{\mathbf R})^\top A^\top]\\
+&=A\mathbb E[(\mathbf R-\boldsymbol\mu_{\mathbf R})
+(\mathbf R-\boldsymbol\mu_{\mathbf R})^\top]A^\top\\
+&=A\Sigma_{\mathbf R}A^\top.
+\end{aligned}
+$$
+
+__Resolve matrix A__
+
+So we have
+$$
+\begin{aligned}
+\Sigma_{\mathbf S}
+&= A \Sigma_{\mathbf R} A^\top
+&= 
+A 
+\begin{bmatrix} 
+1 & \rho \\
+\rho & 1 \\
+\end{bmatrix} 
+A^\top
+&=\begin{bmatrix} 
+1 & 0 \\
+0 & 1 \\
+\end{bmatrix} 
+\end{aligned}
+$$
+
+Since $\Sigma_{\mathbf R}$ is symmetric, let
+$$
+\Sigma_{\mathbf R} = Q \Lambda Q^\top
+$$
+$$
+\Lambda=
+\begin{bmatrix}
+\lambda_1 & 0 \\
+0 & \lambda_2 \\
+\end{bmatrix}
+$$
+
+
+we have
+$$
+\begin{aligned}
+A Q \Lambda Q^\top A^\top = I
+&\iff (AQ) \Lambda (AQ)^\top = I
+\end{aligned}
+$$
+
+Let $C=AQ$, we have
+$$
+C
+\begin{bmatrix}
+\lambda_1 & 0 \\
+0 & \lambda_2 \\
+\end{bmatrix}
+C^\top
+= I
+$$
+
+Let
+$$
+C = \begin{bmatrix}
+c_1 & 0 \\
+0 & c_2 \\
+\end{bmatrix}
+$$
+
+We have
+$$
+\begin{bmatrix}
+c_1^2 \lambda_1 & 0 \\
+0 & c_2^2 \lambda_2 \\
+\end{bmatrix}
+= I
+$$
+
+Since we can find the $\lambda_1, \lambda_2$, we can find $a, b, c, d$.
+
+### Q42
+
+Let $X$ be the number of distinct birthdays in a group of 110 people (i.e., the number of days in a year such that at least one person in the group has that birthday). Under the usual assumptions (no February 29, all the other 365 days of the year are equally likely, and the day when one person is born is independent of the days when the other people are born), find the mean and variance of $X$.
+
+Answer:
+
+Let $D_i$ be the indicator that there is a birth at day $i$. We have
+$$
+P(D_i = 1) = 1-(\frac{364}{365})^{110} \approx 0.2605
+$$
+
+
+$$
+\mathbb{E}[X]=\sum_1^{365} \mathbb{E} [D_i] = 365 (1-(\frac{364}{365})^{110}) \approx 95.083
+$$
+
+$$
+\operatorname{Var}(X) = 365 \operatorname{Var}(D_1) + 2 \binom{365}{2} \operatorname{Cov}(D_1, D_2)
+$$
+
+To get the covariance, note that
+$$
+\begin{aligned}
+\operatorname{Cov}(D_1, D_2)
+&= \mathbb{E}[D_1 D_2] - \mathbb{E}[D_1]\mathbb{E}[D_2] \\
+\end{aligned}
+$$
+
+and
+$$
+\begin{aligned}
+\mathbb{E}[D_1 D_2]
+&= P(D_1 D_2 = 1) \\
+&= P(D_1 = 1 \cap D_2 = 1) \\
+&= P(D_1 = 1) + P(D_2 = 1) - P(D_1 = 1 \cup D_2 = 1) \\
+&= P(D_1 = 1) + P(D_2 = 1) - (1 - P(\text{no birthday in these two days}) \\
+&\approx 2 \cdot 0.2605 - (1 - (\frac{363}{365})^{110}) \\
+&\approx 0.0674
+\end{aligned}
+$$
+
+So 
+$$
+\operatorname{Cov}(D_1, D_2) \approx 0.0674 - 0.2605^2 \approx -0.00046
+$$
+
+For the variance of $D_1$, we have
+$$
+\begin{aligned}
+\operatorname{Var}(D_1)
+&= \mathbb{E}[D_1^2] - (\mathbb{E}[D_1])^2 \\
+&= P(D_1^2 = 1) - (\mathbb{E}[D_1])^2 \\
+&= P(D_1 = 1) - (\mathbb{E}[D_1])^2 \\
+&\approx 0.1926
+\end{aligned}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\operatorname{Var}(X) 
+&= 365 \operatorname{Var}(D_1) + 2 \binom{365}{2} \operatorname{Cov}(D_1, D_2) \\
+&\approx 365 \cdot 0.1926 + 365 \cdot 364 \cdot -0.00046025
+\end{aligned}
+$$
+
+### Q43
+
+(a) Let $X$ and $Y$ be Bernoulli r.v.s, possibly with different parameters. Show that if $X$
+and $Y$ are uncorrelated, then they are independent.
+
+(b) Give an example of three Bernoulli r.v.s such that each pair of them is uncorrelated,
+yet the three r.v.s are dependent.
+
+Answer:
+
+(a)
+
+We know that
+$$
+\begin{aligned}
+\operatorname{Cov}(X, Y)
+&= \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y] \\
+&= \sum_{x=0}^1 \sum_{y=0}^1 xy P(X=x, Y=y) - P(X=1)P(Y=1) \\
+&= P(X=1, Y=1) - P(X=1)P(Y=1) \\
+&= 0
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(X=1, Y=0)
+&= P(X=1) - P(X=1,Y=1) \\
+&= P(X=1) - P(X=1)P(Y=1) \\
+&= P(X=1)(1-P(Y=1)) \\
+&= P(X=1)(Y=0)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(X=0, Y=1)
+&= P(Y=1) - P(X=1, Y=1) \\
+&= P(Y=1) - P(X=1)P(Y=1) \\
+&= P(Y=1)(1-P(X=1)) \\
+&= P(Y=1)P(X=0)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P(X=0, Y=0)
+&= P(Y=0) - P(X=1, Y=0) \\
+&= P(Y=0) - P(X=1)(Y=0) \\
+&= P(Y=0)(1-P(X=1)) \\
+&= P(Y=0)P(X=0)
+\end{aligned}
+$$
+
+Therefore, $X$ and $Y$ are independent.
+
+(b)
+
+Let $X \sim \operatorname{Bern}(0.5)$, $Y \sim \operatorname{Bern}(0.5)$, and $X, Y$ are independent. Let $Z = X \oplus Y$. 
+
+Each pair are independent, but the three are not independent, since $X, Y$ determine $Z$.
+
+### Q44
+
+Find the variance of the number of toys needed until you have a complete set in Example 4.3.12 (the coupon collector problem), as a sum.
+
+Example 4.3.12 (Coupon collector). Suppose there are $n$ types of toys, which you
+are collecting one by one, with the goal of getting a complete set. When collecting
+toys, the toy types are random (as is sometimes the case, for example, with toys
+included in cereal boxes or included with kids’ meals from a fast food restaurant).
+Assume that each time you collect a toy, it is equally likely to be any of the $n$ types.
+What is the expected number of toys needed until you have a complete set?
+
+Answer:
+
+Let
+$$
+X = \sum_{i=1}^n N_i
+$$
+
+Where $X$ is the number of toys needed until you have a complete set. $N_1$ is the number of toys you need to meet the first new type of toy. $N_2$ is the number of extra toys, to meet the second new type of toy, and so forth.
+
+Obviously, $N_1=1$. Also, we have $N_2 \sim \operatorname{FS}(n-1/n)$, and similarly 
+$$
+N_i \sim \operatorname{FS}(\frac{n-i+1}{n})
+$$
+
+Therefore, we have
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= \operatorname{Var}(\sum_{k=1}^n N_k) \\
+&= \sum_{i=1}^n \operatorname{Var}(N_i) + 2 \sum_{i \lt j} \operatorname{Cov}(N_i, N_j)
+\end{aligned}
+$$
+
+Because the type of the coupon is independent, $N_i$4$ are independent, so we have
+$$
+\operatorname{Cov}(N_i, N_j) = 0
+$$
+
+So
+$$
+\operatorname{Var}(X) = \sum_{i=1}^n \operatorname{Var}(N_i) = \sum_{i=1}^n \frac{n(i-1)}{(n-i+1)^2}
+$$
+
+### Q45
+
+A random triangle is formed in some way, such that all pairs of angles have the same joint distribution. What is the correlation between two of the angles (assuming that the variance of the angles is nonzero)?
+
+Answer:
+
+Let $X, Y, Z$ be the three angles. Let
+$$
+\operatorname{Var}(X) = \operatorname{Var}(Y) = \operatorname{Var}(Z) = \sigma^2
+$$
+And let
+$$
+\operatorname{Cov}(X,Y) = \operatorname{Cov}(X,Z) = \operatorname{Cov}(Y,Z) = c
+$$
+
+Because
+$$
+\begin{aligned}
+\operatorname{Var}(X+Y+Z)
+&= \operatorname{Var}(X) + \operatorname{Var}(Y) + \operatorname{Var}(Z) + 2 \operatorname{Cov}(X,Y) + 2 \operatorname{Cov}(X,Z) + 2 \operatorname{Cov}(Y,Z) \\
+&= 3 \sigma^2+6c \\
+&= \operatorname{Var}(\pi) \\
+&= 0
+\end{aligned}
+$$
+
+We know that $\sigma^2 = -2c$. Therefore,
+$$
+\operatorname{Corr}(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}} = \frac{c}{\sigma^2} = -\frac{1}{2}.
+$$
+
+### Q46
+
+Each of $n \ge 2$ people puts their name on a slip of paper (no two have the same name). The slips of paper are shuffled in a hat, and then each person draws one (uniformly at random at each stage, without replacement). Find the standard deviation of the number of people who draw their own names.
+
+Answer:
+
+Let $X$ be the number of person who draw their own names. Let $S_i$ be the indicator that the person $i$ draw his own name.
+
+By the symmetry, we have
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= \sum_{i=1}^n \operatorname{Var}(S_i) + \sum_{i \lt j} 2\operatorname{Cov}(S_i, S_j) \\
+&= n \operatorname{Var}(S_1) + 2 \binom{n}{2} \operatorname{Cov}(S_1, S_2) \\
+\end{aligned}
+$$
+
+For the covariance, we have
+$$
+\begin{aligned}
+\operatorname{Cov}(S_1, S_2)
+&= \mathbb{E}[S_1 S_2] - \mathbb{E}[S_1] \mathbb{E}][S_2] \\
+&= P(S_1=1, S_2=1) - \frac{1}{n^2} \\
+&= \frac{1}{n} \frac{1}{n-1} - \frac{1}{n^2} \\
+&= \frac{1}{n^2(n-1)}
+\end{aligned}
+$$
+
+For the variance of $S_1$, we have
+$$
+\begin{aligned}
+\operatorname{Var}(S_1)
+&= \mathbb{E}[S_1^2] - (\mathbb{E}[S_1])^2 \\
+&= P(S_1 = 1) - P(S_1 = 1)^2 \\
+&= \frac{1}{n} - \frac{1}{n^2} \\
+&= \frac{n-1}{n^2}
+\end{aligned}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= n \frac{n-1}{n^2} + n(n-1) \frac{1}{n^2(n-1)} \\
+&= \frac{n-1}{n} + \frac{1}{n} \\
+&= 1
+\end{aligned}
+$$
+
+$$
+\operatorname{SD}(X) = \sqrt{\operatorname{Var}(X)} = 1
+$$
+
+### Q47
+
+As in Example 4.4.7, an urn contains $w$ white balls and $b$ black balls. The balls are randomly drawn one by one without replacement until $r$ white balls have been drawn. Let $X \sim \operatorname{NHGeom}(w,b,r)$ be the number of black balls drawn before drawing the $r$-th white ball. In this exercise, you will derive $\operatorname{Var}(X)$.
+
+As explained in Example 4.4.7, we can assume that we continue drawing balls until the urn has been emptied out. Label the black balls as $1,2,\ldots,b$, and write
+$$
+X=\sum_{j=1}^b I_j
+$$
+where $I_j$ is the indicator of black ball $j$ being drawn before the $r$-th white ball is drawn.
+
+(a) Show that
+$$
+\mathbb{E}[I_j] = \frac{r}{w+1}
+$$
+
+(b) Give an intuitive explanation of whether $I_i$ and $I_j$ are positively correlated, uncorrelated, or negatively correlated, for $i \ne j$.
+
+(c) Show that for $i \ne j$,
+$$
+\mathbb{E}[I_i I_j] = \frac{\binom{r+1}{2}}{\binom{w+2}{2}} = \frac{(r+1)r}{(w+2)(w+1)}
+$$
+
+Hint: Imagine $w+2$ slots, into which black balls $i$ and $j$ and the $w$ white balls will be placed. All orderings for these $w+2$ balls are equally likely.
+
+(d) Find an expression for $\operatorname{Var}(X)$. With some algebra (which you don’t have to do), your expression should simplify to
+$$
+\operatorname{Var}(X) = \frac{rb(w+b+1)(w-r+1)}{(w+1)^2(w+2)}.
+$$
+
+Answer:
+
+(a)
+
+Assume all the balls are drawn, the balls are ordered in the order that they are drawn. There are $w$ balls, and they partitioned the order into $w+1$ regions. By symmetry the black ball $j$ can be in any of the region with equal probability. Therefore, the probability that the black ball $j$ appears before the first $r$ white balls is
+$$
+\mathbb{E}[I_j] = P(I_j=1) = \frac{r}{w+1}
+$$
+
+(b)
+
+Suppose there are 2 black balls and 1 white ball. Assume $r=1$. We have all the possible arrangement like this:
+$$
+\begin{array}{c|c}
+\text{case}&\text{arrangement} \\
+\hline
+1&w, b_1, b_2 \\
+2&w, b_2, b_1 \\
+3&b_1, w, b_2 \\
+4&b_2, w, b_1 \\
+5&b_1, b_2, w \\
+6&b_2, b_1, w \\
+\end{array}
+$$
+
+In this case, $P(I_1 = 1)=P(I_2 = 1) = 1/2$.
+Given $I_1=1$, which is the case 3,5,6, that $I_2 = 1$ is case 5, 6, so we have $P(I_2=1 \mid I_1=1) = 2/3$
+Given $I_1=0$, which is the case 1,2,4, that $I_2 = 0$ is case 1, 2, so we have $PP(I_2=0 \mid I_1=0) = 2/3$.
+So $I_1$ and $I_2$ are positive correlated.
+
+
+Base on the interpretation to the experiment in part (a), each black balls are independently, with equal probability be assigned to regions partitioned by the white balls. So $I_i$ and $I_j$ are uncorrelated for $i \ne j$.
+
+(c)
+
+$$
+\mathbb{E}[I_i, I_j] = P(I_i=1, I_j=1)
+$$
+
+Based on the hint, the possible assigned to the black ball among the $w+2$ slot is 
+$$
+\binom{w+2}{2}
+$$
+
+Among this arrangement, we only allow $r-1$ white balls to be placed with the black balls, so the favorable outcome is
+$$
+\binom{2+r-1}{2}
+$$
+Therefore we have
+$$
+\mathbb{E}[I_i, I_j] = \frac{\binom{r+1}{2}}{\binom{w+2}{2}}
+$$
+
+(d)
+
+Based on the result from (c)
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&=\operatorname{Var}(\sum_{j=1}^b I_j) \\
+&= b \operatorname{Var}[I_1] + 2 \binom{b}{2} \operatorname{Cov}(I_1, I_2) \\
+&= b (\mathbb{E}[I_1^2] - (\mathbb{E}[I_1])^2) + b(b-1)(\mathbb{E}[I_1 I_2] - (\mathbb{E}[I_1])^2) \\
+&= b \mathbb{E}(I_1) - b^2 (\mathbb{E}(I_1))^2 + b(b-1) \mathbb{E}[I_1 I_2] \\
+&= b \frac{r}{w+1} - b^2 (\frac{r}{w+1})^2 + b(b-1) \frac{(r+1)r}{(w+2)(w+1)} \\
+&= \frac{br(w+1)(w+2) - b^2 r^2 (w+2) + b(b-1)(r+1)r(w+1)}{(w+1)^2 (w+2)} \\
+
+\end{aligned}
+$$
+
+### Q48
+
+Athletes compete one at a time at the high jump. Let $X_j$ be how high the $j$-th
+jumper jumped, with $X_1,X_2,\ldots$ i.i.d. with a continuous distribution. We say that the $j$-th jumper sets a record if $X_j$ is greater than all of $X_{j−1},\ldots,X_1$.
+
+Find the variance of the number of records among the first $n$ jumpers (as a sum). What happens to the variance as $n \to \infty$?
+
+Answer:
+
+Let $R$ be the number of the records in the $n$ jumps. Let $I_i$ be the indicator that the $i$-th jump is a record.
+$$
+\begin{aligned}
+\operatorname{Var}(R)
+&= \operatorname{Var}(\sum_{i=1}^n I_i) \\
+&= \sum_{i=1}^n \operatorname{Var}(I_i) + 2 \sum_{i \lt j} \operatorname{Cov}(I_i, I_j)
+\end{aligned}
+$$
+
+For $i \lt j$, we need to find out
+$$
+\mathbb{E}[I_i], \qquad \mathbb{E}[I_i, I_j]
+$$
+
+We have
+$$
+\mathbb{E}[I_1] = 1
+$$
+
+Since $X_1,\ldots, X_n$ are independent, and by the symmetry, we have
+$$
+\mathbb{E}[I_2] = P(I_2 = 1) = P(X_2 \gt X_1) = \frac{1}{2}
+$$
+
+$$
+\mathbb{E}[I_3] = P(I_3 = 1) = P(X_3 \gt X_2, X_3 \gt X_1) = \frac{1}{3}
+$$
+
+$$
+\mathbb{E}[I_n] = \frac{1}{n}
+$$
+
+For $i \lt j$, we have
+$$
+\begin{aligned}
+\mathbb{E}[I_i, I_j]
+&= P(I_i = 1, I_j = 1) \\
+&= P(I_i = 1 \mid I_j = 1) P(I_j = 1)
+\end{aligned}
+$$
+
+However, given that the $j$-th jumper sets a record, all possible relative orderings of the first $j-1$ jumpers remain equally likely by symmetry. Therefore, we have
+$$
+P(I_i = 1 \mid I_j = 1) = P(I_i = 1)
+$$
+So
+$$
+\mathbb{E}[I_i I_j] = P(I_i = 1) P(I_j = 1) = \frac{1}{ij}
+$$
+
+So we have
+$$
+\begin{aligned}
+\operatorname{Var}(I_i)
+&= \mathbb{E}[I_i^2] - (\mathbb{E}[I_i])^2 \\
+&= \frac{1}{i} - \frac{1}{i^2} \\ 
+&= \frac{i-1}{i^2} \\
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\operatorname{Cov}(I_i, I_j)
+&= \mathbb{E}[I_i I_j] - \mathbb{E}[I_i] \mathbb{E}[I_j] \\
+&= \frac{1}{ij} - \frac{1}{ij} \\
+&= 0
+\end{aligned}
+$$
+
+Therefore
+$$
+\begin{aligned}
+\operatorname{Var}(R)
+&= \operatorname{Var}(\sum_{i=1}^n I_i) \\
+&= \sum_{i=1}^n \operatorname{Var}(I_i) + 2 \sum_{i \lt j} \operatorname{Cov}(I_i, I_j) \\
+&= \sum_{i=1}^n (\frac{1}{n} - \frac{1}{n^2})
+\end{aligned}
+$$
+
+And
+$$
+\begin{aligned}
+\lim_{n \to \infty} \operatorname{Var}(R)
+&= +\infty
+\end{aligned}
+$$
+
+### Q49
+
+A chicken lays a $\operatorname{Pois}(\lambda)$ number $N$ of eggs. Each egg hatches a chick with probability $p$, independently. Let $X$ be the number which hatch, so $X \mid N = n \sim \operatorname{Bin}(n,p)$.
+
+Find the correlation between $N$ (the number of eggs) and $X$ (the number of eggs which hatch). Simplify; your final answer should work out to a simple function of p (the $\lambda$ should cancel out).
+
+Answer:
+
+Solution 1:
+
+$$
+\operatorname{Cov}(N, X) = \mathbb{E}[NX] - \mathbb{E}[N] \mathbb{E}[X]
+$$
+
+Because the distribution of $X$ comes from a realized $N$, to find the $\mathbb{E}[X]$ and $\mathbb{E}[NX]$, we need to sum all the possible $N$.
+
+$$
+\begin{aligned}
+\mathbb{E}[X]
+&= \sum_{n=0}^\infty \mathbb{E}(X \mid N=n) P(N=n) \\
+\end{aligned}
+$$
+
+We know that $\mathbb{E}(X \mid N=n) = np$, so
+$$
+\begin{aligned}
+\mathbb{E}[X]
+&= \sum_{n=0}^\infty np P(N=n) \\
+&= p \sum_{n=0}^\infty n P(N=n) \\
+&= p \mathbb{E}[N] \\
+&= p\lambda
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[NX]
+&= \sum_{n=0}^\infty \mathbb{E}[NX \mid N=n] P(N=n) \\
+&= \sum_{n=0}^\infty \mathbb{E}[nX \mid N=n] P(N=n) \\
+&= \sum_{n=0}^\infty n \mathbb{E}[X \mid N=n] P(N=n) \\
+&= \sum_{n=0}^\infty n \cdot np P(N=n) \\
+&= p \sum_{n=0}^\infty n^2 P(N=n) \\
+&= p \mathbb{E}[N^2] \\
+&= p (\operatorname{Var}(N) + (\mathbb{E}[N])^2) \\
+&= p (\lambda + \lambda^2)
+\end{aligned}
+$$
+
+With these information, we can find
+$$
+\operatorname{Cov}(X, N) = p (\lambda + \lambda^2) - p \lambda^2 = p \lambda
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\operatorname{Corr}(X, N)
+&= \frac{\operatorname{Cov}(X, N)}{\sqrt{\operatorname{Var}(X) \operatorname{Var}(N)}} \\
+\end{aligned}
+$$
+
+For the $\operatorname{Var}(X)$ we have
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= \mathbb{E}[X^2] - (\mathbb{E}[X])^2
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathbb{E}[X^2]
+&= \sum_{n=0}^\infty \mathbb{E}[X^2 \mid N=n] P(N=n) \\
+\end{aligned}
+$$
+
+Since $X \mid N=n \sim \operatorname{Bin}(n, p)$,
+$$
+\begin{aligned}
+\mathbb{E}[X^2 \mid N=n]
+&= \operatorname{Var}(X \mid N=n) + (\mathbb{E}[X \mid N=n])^2 \\
+&= np(1-p) + n^2 p^2
+\end{aligned}
+$$
+
+So
+$$
+\begin{aligned}
+\mathbb{E}[X^2]
+&= \sum_{n=0}^\infty \mathbb{E}[X^2 \mid N=n] P(N=n) \\
+&= \sum_{n=0}^\infty (np(1-p) + n^2 p^2) P(N=n) \\
+&= p(1-p) \sum_{n=0}^\infty n P(N=n) + p^2 \sum_{n=0}^\infty n^2 P(N=n) \\
+&= p(1-p) \mathbb{E}[N] + p^2 \mathbb{E}[N^2] \\
+&= p(1-p) \mathbb{E}[N] + p^2 (\operatorname{Var}(N) + (\mathbb{E}[N])^2) \\
+&= p(1-p) \lambda + p^2 (\lambda + \lambda^2) \\
+&= p \lambda + p^2 \lambda^2
+\end{aligned}
+$$
+
+So
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= \mathbb{E}[X^2] - (\mathbb{E}[X])^2 \\
+&= p \lambda + p^2 \lambda^2 - p^2 \lambda^2 \\
+&= p \lambda
+\end{aligned}
+$$
+
+So
+$$
+\begin{aligned}
+\operatorname{Corr}(X, N)
+&= \frac{\operatorname{Cov}(X, N)}{\sqrt{\operatorname{Var}(X) \operatorname{Var}(N)}} \\
+&= \frac{p \lambda}{\sqrt{p \lambda^2}} \\
+&= \sqrt{p}
+\end{aligned}
+$$
