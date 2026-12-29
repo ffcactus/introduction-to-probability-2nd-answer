@@ -2537,14 +2537,14 @@ $$
 
 ### Q38
 
-Let $X$ and $Y$ be r.v.s. Is it correct to say 
+Let $X$ and $Y$ be r.v.s. Is it correct to say
 
-“$\max(X,Y) + \min(X,Y) = X+Y$”? 
+“$\max(X,Y) + \min(X,Y) = X+Y$”?
 
-Is it correct to say 
+Is it correct to say
 
 “$\operatorname{Cov}(\max(X,Y),\min(X,Y)) = \operatorname{Cov}(X,Y)$ since either the max is $X$ and
-the min is $Y$ or vice versa, and covariance is symmetric”? 
+the min is $Y$ or vice versa, and covariance is symmetric”?
 
 Explain.
 
@@ -2714,7 +2714,7 @@ Since we have $\rho \in (−1,1)$, $a,b,c,d$ exists.
 
 We have
 $$
-\begin{bmatrix} Z \\ W \end{bmatrix} = 
+\begin{bmatrix} Z \\ W \end{bmatrix} =
 \begin{bmatrix} a & b \\ c & d \end{bmatrix}
 \begin{bmatrix} X \\ Y \end{bmatrix}
 $$
@@ -2785,17 +2785,17 @@ $$
 \begin{aligned}
 \Sigma_{\mathbf S}
 &= A \Sigma_{\mathbf R} A^\top
-&= 
-A 
-\begin{bmatrix} 
+&=
+A
+\begin{bmatrix}
 1 & \rho \\
 \rho & 1 \\
-\end{bmatrix} 
+\end{bmatrix}
 A^\top
-&=\begin{bmatrix} 
+&=\begin{bmatrix}
 1 & 0 \\
 0 & 1 \\
-\end{bmatrix} 
+\end{bmatrix}
 \end{aligned}
 $$
 
@@ -2810,7 +2810,6 @@ $$
 0 & \lambda_2 \\
 \end{bmatrix}
 $$
-
 
 we have
 $$
@@ -2861,7 +2860,6 @@ $$
 P(D_i = 1) = 1-(\frac{364}{365})^{110} \approx 0.2605
 $$
 
-
 $$
 \mathbb{E}[X]=\sum_1^{365} \mathbb{E} [D_i] = 365 (1-(\frac{364}{365})^{110}) \approx 95.083
 $$
@@ -2891,7 +2889,7 @@ $$
 \end{aligned}
 $$
 
-So 
+So
 $$
 \operatorname{Cov}(D_1, D_2) \approx 0.0674 - 0.2605^2 \approx -0.00046
 $$
@@ -2910,7 +2908,7 @@ $$
 Therefore,
 $$
 \begin{aligned}
-\operatorname{Var}(X) 
+\operatorname{Var}(X)
 &= 365 \operatorname{Var}(D_1) + 2 \binom{365}{2} \operatorname{Cov}(D_1, D_2) \\
 &\approx 365 \cdot 0.1926 + 365 \cdot 364 \cdot -0.00046025
 \end{aligned}
@@ -2973,7 +2971,7 @@ Therefore, $X$ and $Y$ are independent.
 
 (b)
 
-Let $X \sim \operatorname{Bern}(0.5)$, $Y \sim \operatorname{Bern}(0.5)$, and $X, Y$ are independent. Let $Z = X \oplus Y$. 
+Let $X \sim \operatorname{Bern}(0.5)$, $Y \sim \operatorname{Bern}(0.5)$, and $X, Y$ are independent. Let $Z = X \oplus Y$.
 
 Each pair are independent, but the three are not independent, since $X, Y$ determine $Z$.
 
@@ -2997,7 +2995,7 @@ $$
 
 Where $X$ is the number of toys needed until you have a complete set. $N_1$ is the number of toys you need to meet the first new type of toy. $N_2$ is the number of extra toys, to meet the second new type of toy, and so forth.
 
-Obviously, $N_1=1$. Also, we have $N_2 \sim \operatorname{FS}(n-1/n)$, and similarly 
+Obviously, $N_1=1$. Also, we have $N_2 \sim \operatorname{FS}(n-1/n)$, and similarly
 $$
 N_i \sim \operatorname{FS}(\frac{n-i+1}{n})
 $$
@@ -3164,7 +3162,6 @@ Given $I_1=1$, which is the case 3,5,6, that $I_2 = 1$ is case 5, 6, so we have 
 Given $I_1=0$, which is the case 1,2,4, that $I_2 = 0$ is case 1, 2, so we have $PP(I_2=0 \mid I_1=0) = 2/3$.
 So $I_1$ and $I_2$ are positive correlated.
 
-
 Base on the interpretation to the experiment in part (a), each black balls are independently, with equal probability be assigned to regions partitioned by the white balls. So $I_i$ and $I_j$ are uncorrelated for $i \ne j$.
 
 (c)
@@ -3173,7 +3170,7 @@ $$
 \mathbb{E}[I_i, I_j] = P(I_i=1, I_j=1)
 $$
 
-Based on the hint, the possible assigned to the black ball among the $w+2$ slot is 
+Based on the hint, the possible assigned to the black ball among the $w+2$ slot is
 $$
 \binom{w+2}{2}
 $$
@@ -3267,7 +3264,7 @@ $$
 \begin{aligned}
 \operatorname{Var}(I_i)
 &= \mathbb{E}[I_i^2] - (\mathbb{E}[I_i])^2 \\
-&= \frac{1}{i} - \frac{1}{i^2} \\ 
+&= \frac{1}{i} - \frac{1}{i^2} \\
 &= \frac{i-1}{i^2} \\
 \end{aligned}
 $$
@@ -3307,7 +3304,7 @@ Find the correlation between $N$ (the number of eggs) and $X$ (the number of egg
 
 Answer:
 
-Solution 1:
+__Solution 1:__
 
 $$
 \operatorname{Cov}(N, X) = \mathbb{E}[NX] - \mathbb{E}[N] \mathbb{E}[X]
@@ -3417,3 +3414,352 @@ $$
 &= \sqrt{p}
 \end{aligned}
 $$
+
+__Solution 2:__
+
+Let $Y$ be the number of eggs that do not hatch. Let $q = 1-p$.
+
+$$
+\begin{aligned}
+P(X=x, Y=y)
+&= P(X=x, N=x+y) \\
+&= P(X=x \mid N=x+y) P(N=x+y) \\
+&= \binom{x+y}{x} p^{x} q^{y} e^{-\lambda} \frac{\lambda^{x+y}}{(x+y)!} \\
+&= \frac{(x+y)!}{x! y!} p^{x} q^{y} e^{-\lambda} \frac{\lambda^{x+y}}{(x+y)!} \\
+&= p^x q^y e^{-\lambda} \frac{\lambda^x}{x!} \frac{\lambda^y}{y!} \\
+&= e^{-\lambda (p+q)} \frac{(\lambda p)^x}{x!} \frac{(\lambda q)^y}{y!} \\
+&= e^{-\lambda p} \frac{(\lambda p)^x}{x!} \cdot e^{-\lambda q} \frac{(\lambda q)^y}{y!} \\
+\end{aligned}
+$$
+
+Therefore, we have
+$$
+X \sim \operatorname{Pois}(p \lambda), \qquad Y \sim \operatorname{Pois}(q \lambda)
+$$
+And $X, Y$ are independent.
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X, N)
+&= \operatorname{Cov}(X, X+Y) \\
+&= \operatorname{Cov}(X, X) + \operatorname{Cov}(X, Y) \\
+&= \operatorname{Var}(X) \\
+&= p \lambda
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\operatorname{Corr}(X, N)
+&= \frac{\operatorname{Cov}(X, N)}{\sqrt{\operatorname{Var}(X) \operatorname{Var}(N)}} \\
+&= \frac{p \lambda}{\sqrt{p \lambda \lambda}} \\
+&= \sqrt{p}
+\end{aligned}
+$$
+
+### Q50
+
+Let $X_1,\ldots,X_n$ be random variables such that $\operatorname{Corr}(X_i,X_j) = \rho$ for all $i \ne j$. Show that
+$$
+\rho \ge - \frac{1}{n-1}.
+$$
+This is a bound on how negatively correlated a collection of r.v.s can all be
+with each other.
+
+Hint: Assume $\operatorname{Var}(X_i) = 1$ for all $i$; this can be done without loss of generality, since
+rescaling two r.v.s by positive constant does not affect the correlation between them. Then use the fact that $\operatorname{Var}(X_1 +\ldots+ X_n) \ge 0$.
+
+Answer:
+
+Assume $\operatorname{Var}(X_i) = 1$, this can be done without lose generality, since rescaling two r.v. does not affect the correlation between them.
+
+We know that
+$$
+\begin{aligned}
+\operatorname{Var}(X_1 +\ldots+ X_n)
+&= \sum_{i=1}^n \operatorname{Var}(X_i) + 2 \sum_{i \lt j} \operatorname{Cov}(X_i, X_j) \\
+&= n + 2 \sum_{i \lt j} \rho \sqrt{\operatorname{Var}(X_i) \operatorname{Var}(X_j)} \\
+&= n + 2 \binom{n}{2} \rho \\
+&= n + n(n-1) \rho \\
+\end{aligned}
+$$
+
+Therefore we have
+$$
+\begin{aligned}
+n + n(n-1) \rho \ge 0
+&\iff (n-1) \rho \ge -1 \\
+&\iff \rho \ge - \frac{1}{n-1}
+\end{aligned}
+$$
+
+### Q51
+
+Let $X$ and $Y$ be independent r.v.s. Show that
+$$
+\operatorname{Var}(XY) =
+\operatorname{Var}(X)\operatorname{Var}(Y) +
+(\mathbb{E}[X])^2 \operatorname{Var}(Y) +
+(\mathbb{E}[Y])^2 \operatorname{Var}(X).
+$$
+
+Hint: It is often useful when working with a second moment $\mathbb{E}[T^2]$ to express it as
+$\operatorname{Var}(T) + (\mathbb{E}[T])^2$.
+
+Answer:
+
+$$
+\begin{aligned}
+\operatorname{Var}(XY)
+&= \mathbb{E} [X^2 Y^2] - (\mathbb{E} [XY])^2 \\
+&= \mathbb{E} [X^2] \mathbb{E}[Y^2] - (\mathbb{E}[X])^2 (\mathbb{E}[Y])^2 \\
+&= (\operatorname{Var}(X) + (\mathbb{E}[X])^2) (\operatorname{Var}(Y) + (\mathbb{E}[Y])^2) - (\mathbb{E}[X])^2 (\mathbb{E}[Y])^2 \\
+&= \operatorname{Var}(X) \operatorname{Var}(Y) + (\mathbb{E}[Y])^2 \operatorname{Var}(X) + (\mathbb{E}[X])^2 \operatorname{Var}(Y) + (\mathbb{E}[X])^2 (\mathbb{E}[Y])^2 - (\mathbb{E}[X])^2 (\mathbb{E}[Y])^2 \\
+&= \operatorname{Var}(X) \operatorname{Var}(Y) + (\mathbb{E}[Y])^2 \operatorname{Var}(X) + (\mathbb{E}[X])^2 \operatorname{Var}(Y)
+\end{aligned}
+$$
+
+### Q52
+
+Stat 110 shirts come in $3$ sizes: small, medium, and large. There are $n$ shirts of each size (where $n \ge 2$). There are $3n$ students. For each size, $n$ of the students have that size as the best fit. This seems ideal. But suppose that instead of giving each student the right size shirt, each student is given a shirt completely randomly (all allocations of the shirts to the students, with one shirt per student, are equally likely). Let $X$ be the number of students who get their right size shirt.
+
+(a) Find $\mathbb E [X]$.
+
+(b) Give each student an ID number from $1$ to $3n$, such that the right size shirt is small for students $1$ through $n$, medium for students $n+1$ through $2n$, and large for students $2n+1$ through $3n$. Let $A_j$ be the event that student $j$ gets their right size shirt. Find $P(A_1,A_2)$ and $P(A_1,A_{n+1})$.
+
+(c) Find $\operatorname{Var}(X)$.
+
+Answer:
+
+(a)
+
+Let $I_i$ be the indicator that student $i$ get the right size, for $1 \le i \le 3n$. By symmetry, each students has the equal probability to get the three sizes, therefore
+$$
+P(I_1 = 1) = P(I_2 = 1) = \ldots = P(I_{3n} = 1) = \frac{1}{3}
+$$
+
+By the linearity of expectation, we have
+$$
+\mathbb{E}[X] = \sum_{i=1}^{3n} \mathbb{E}[I_i] = 3n \frac{1}{3} = n
+$$
+
+(b)
+
+$$
+\begin{aligned}
+P(A_1, A_2)
+&= P(I_1 = 1, I_2 = 1) \\
+&= P(I_2 = 1 \mid I_1 = 1) P(I_1 = 1)
+\end{aligned}
+$$
+
+Given that student 1 found the matching size, and since student 1 and 2 need the same size, the student 2 faces $3n-1$ shirts, among these shirts there are $n-1$ matches, so
+$$
+P(I_2 = 1 \mid I_1 = 1) = \frac{n-1}{3n-1}
+$$
+
+So
+$$
+P(A_1, A_2) = \frac{n-1}{3n-1} \cdot \frac{1}{3} = \frac{n-1}{9n-3}
+$$
+
+$$
+\begin{aligned}
+P(A_1, A_{n+1})
+&= P(I_1 = 1, I_{n+1} = 1) \\
+&= P(I_{n+1} = 1 \mid I_1 = 1) P(I_1 = 1)
+\end{aligned}
+$$
+
+This time, student 1 and $n+1$ need different sizes, the student n+1 faces $3n-1$ shirts, among these shirts $n$ matches, so
+$$
+P(I_{n+1} = 1 \mid I_1 = 1) = \frac{n}{3n-1}
+$$
+
+So
+$$
+P(A_1, A_{n+1}) = \frac{n}{3n-1} \cdot \frac{1}{3} = \frac{n}{9n-3}
+$$
+
+(c)
+
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= \operatorname{Var}(\sum_{i=1}^{3n} I_i) \\
+&= \sum_{i=1}^{3n} \operatorname{Var}(I_i) + 2 \sum_{i \lt j} \operatorname{Cov}(I_i, I_j)
+\end{aligned}
+$$
+
+By symmetry, $I_i$ has the same variance.
+$$
+\operatorname{Var}(I_1) = \mathbb{E}[I_1^2] - (\mathbb{E}[I_1])^2 = \frac{1}{3} - \frac{1}{9} = \frac{2}{9}
+$$
+
+For the $\operatorname{Cov}(I_i, I_j)$, we have
+$$
+\begin{aligned}
+\operatorname{Cov}(I_i, I_j)
+&= \mathbb{E}[I_i I_j] - \mathbb{E}[I_i] \mathbb{E}[I_j] \\
+&= P(A_i, A_j) - \mathbb{E}[I_i] \mathbb{E}[I_j]
+\end{aligned}
+$$
+
+Based on the result of part (b), we know that $\operatorname{Cov}(I_i, I_j)$ varies based on the $i, j$.
+For all the possible pair $(i,j)$, there are
+$$
+3 \binom{n}{2}
+$$
+pairs belongs to the same size. So there are
+$$
+\binom{3n}{2} - 3 \binom{n}{2} = 3n^2
+$$
+pairs belongs to the different size. Therefore,
+
+$$
+\begin{aligned}
+\sum_{i \lt j} \operatorname{Cov}(I_i, I_j)
+&= 3 \binom{n}{2} \frac{n-1}{9n-3} + 3n^2 \frac{n}{9n-3} - \binom{3n}{2} \frac{1}{3} \frac{1}{3} \\
+&= \frac{n (n-1)^2}{2 (3n-1)} + \frac{3n^3}{3(3n-1)} - \frac{n(3n-1)}{6} \\
+&= \frac{3n(n-1)^2 + 6n^3-n(3n-1)^2}{6(3n-1)} \\
+&= \frac{2n}{6(3n-1)} \\
+&= \frac{n}{3(3n-1)} \\
+\end{aligned}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&= 3n \frac{2}{9} + 2\frac{n}{3(3n-1)} \\
+&= \frac{2n^2}{3n-1}
+\end{aligned}
+$$
+
+### Q53
+
+A drunken man wanders around randomly in a large space. At each step, he moves
+one unit of distance North, South, East, or West, with equal probabilities. Choose
+coordinates such that his initial position is $(0,0)$ and if he is at $(x,y)$ at some time, then
+one step later he is at $(x,y+ 1)$,$(x,y−1)$,$(x+ 1,y)$, or $(x−1,y)$. Let $(X_n,Y_n)$ and $R_n$
+be his position and distance from the origin after n steps, respectively.
+
+General hint: Note that $X_n$ is a sum of r.v.s with possible values $−1,0,1$, and likewise
+for $Y_n$, but be careful throughout the problem about independence.
+
+(a) Determine whether or not $X_n$ is independent of $Y_n$.
+
+(b) Find $\operatorname{Cov}(X_n,Y_n)$.
+
+(c) Find $\mathbb{E}[R_n^2]$.
+
+Answer:
+
+(a) $X_n$ and $Y_n$ are dependent. Generally, if the man move further in the $x$ axis he moves less further in $y$ axis. If $X_{10} = 10$, we must have $Y_{10} = 0$.
+
+(b)
+
+$$
+\mathbb{E}[X_n] = \sum^n (0 \frac{2}{4} + 1 \frac{1}{4} -1 \frac{1}{4}) = 0,
+$$
+
+Similarly, we have $\mathbb{E}[Y_n] = 0$
+
+Let $U_i, D_i, L_i, R_i$ be the indicators that the man moves up, down, left, right at step $i$, respectively. So we have
+$$
+X_n = \sum_{i=1}^n (R_i - L_i) , \qquad Y_n = \sum_{i=1}^n (U_i - D_i)
+$$
+
+So
+$$
+\begin{aligned}
+\mathbb{E}[X_n Y_n]
+&= \mathbb{E}[\sum_{i=1}^n (R_i - L_i) \cdot \sum_{i=1}^n (U_i - D_i)]
+\end{aligned}
+$$
+
+Expand the production of the sum, we have
+$$
+\begin{aligned}
+\sum_{i=1}^n (R_i - L_i) \cdot \sum_{i=1}^n (U_i - D_i)
+&= \sum_{i=1}^n \sum_{j=1}^n R_i U_j + \sum_{i=1}^n \sum_{j=1}^n L_i D_j - \sum_{i=1}^n \sum_{j=1}^n R_i D_j - \sum_{i=1}^n \sum_{j=1}^n L_i U_j
+\end{aligned}
+$$
+
+So
+$$
+\begin{aligned}
+\mathbb{E}[X_n Y_n]
+&= \sum_{i=1}^n \sum_{j=1}^n \mathbb{E}[R_i U_j] + \sum_{i=1}^n \sum_{j=1}^n \mathbb{E}[L_i D_j] - \sum_{i=1}^n \sum_{j=1}^n \mathbb{E}[R_i D_j] - \sum_{i=1}^n \sum_{j=1}^n \mathbb{E}[L_i U_j]
+\end{aligned}
+$$
+
+Look at
+$$
+\mathbb{E}[R_i U_j]
+$$
+If $i = j$, $\mathbb{E}[R_i U_j] = 0$. If $i \ne j$, $R_i, U_j$ are independent, we have $\mathbb{E}[R_i U_j] = \mathbb{E}[R_i] \mathbb{E}[U_j] = 1/16$.
+
+So we have
+$$
+\begin{aligned}
+\mathbb{E}[X_n Y_n]
+&= (n^2-n) \frac{1}{16} + (n^2-n) \frac{1}{16}  - (n^2-n) \frac{1}{16}  - (n^2-n) \frac{1}{16} \\
+& = 0
+\end{aligned}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\operatorname{Cov}(X_n, Y_n)
+&= \mathbb{E}[X_n Y_n] - \mathbb{E}[X_n] \mathbb{E}[Y_n] \\
+&= 0-0 \\
+&= 0
+\end{aligned}
+$$
+
+(c)
+
+$$
+\begin{aligned}
+\mathbb{E}[R_n^2]
+&= \mathbb{E}[X_n^2 + Y_n^2] \\
+&= \mathbb{E}[X_n^2] + \mathbb{E}[Y_n^2] \\
+&= (\operatorname{Var}(X_n) + (\mathbb{E}[X_n])^2) + (\operatorname{Var}(Y_n) + (\mathbb{E}[Y_n])^2) \\
+&= \operatorname{Var}(X_n) + \operatorname{Var}(Y_n) \\
+&= 2 \operatorname{Var}(X_n) \\
+&= 2 \operatorname{Var}(\sum_{i=1}^n (R_i - L_i)) \\
+&= 2 (\sum_{i=1}^n \operatorname{Var}(R_i) + \sum_{i=1}^n \operatorname{Var}(L_i) - 2 \sum_{i=1}^n \sum_{j=1}^n \operatorname{Cov}(R_i, L_i)) \\
+\end{aligned}
+$$
+
+If $i \ne j$, we have $\operatorname{Cov}(R_i, L_i) = 0$, when $i=j$, we have
+$$
+\operatorname{Cov}(R_i, L_i) = \mathbb{E}[R_i L_i] - \mathbb{E}[R_i]\mathbb{E}[L_i] = - \frac{1}{16}
+$$
+
+Therefore
+$$
+\sum_{i=1}^n \sum_{j=1}^n \operatorname{Cov}(R_i, L_i) = -\frac{n}{16}
+$$
+
+And
+$$
+\sum_{i=1}^n \operatorname{Var}(R_i) = \sum_{i=1}^n \operatorname{Var}(L_i) = \sum_{i=1}^n (\mathbb{E}[R^2] - (\mathbb{E}[R])^2) = \frac{3n}{16}
+$$
+
+Therefore,
+$$
+\begin{aligned}
+\mathbb{E}[R_n^2]
+&= 2(\frac{3n}{16} + \frac{3n}{16} + \frac{2n}{16}) \\
+&= n
+\end{aligned}
+$$
+
+### Q54
+
+A scientist makes two measurements, considered to be independent standard Normal r.v.s. Find the correlation between the larger and smaller of the values.
+
+Hint: Note that $\max(x,y) + \min(x,y) = x+y$ and $\max(x,y)−\min(x,y) = |x−y|$.
