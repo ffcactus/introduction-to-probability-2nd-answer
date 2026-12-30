@@ -3763,3 +3763,223 @@ $$
 A scientist makes two measurements, considered to be independent standard Normal r.v.s. Find the correlation between the larger and smaller of the values.
 
 Hint: Note that $\max(x,y) + \min(x,y) = x+y$ and $\max(x,y)−\min(x,y) = |x−y|$.
+
+Answer:
+
+Let $X, Y$ be the two independent standard Normal r.v., $M=\max(X, Y), L=\min(X, Y)$.
+
+We have
+$$
+ML=\frac{(M+L)^2 - (M-L)^2}{4} = \frac{(X+Y)^2 - (X-Y)^2}{4} = XY
+$$
+
+Since $X, Y$ are independent, we have
+$$
+\mathbb{E}[ML] = \mathbb{E}[XY] = \mathbb{E}[X] \mathbb{E}[Y] = 0
+$$
+
+By the definition of expectation, we have
+$$
+\begin{aligned}
+\mathbb{E}[M]
+&= \iint_{\mathbb R^2} \max(x,y) \varphi(x) \varphi(y) \,dx \,dy \\
+&= \int_{-\infty}^{+\infty} \int_x^{+\infty} y \varphi(x) \varphi(y) \,dy \,dx + \int_{-\infty}^{+\infty} \int_y^{+\infty} x \varphi(x) \varphi(y) \,dx \,dy \\
+&= 2 \int_{-\infty}^{+\infty} \int_x^{+\infty} y \varphi(x) \varphi(y) \,dy \,dx \\
+&= 2 \int_{-\infty}^{+\infty} \varphi(x) \int_x^{+\infty} y \varphi(y) \,dy \,dx \\
+\end{aligned}
+$$
+
+Note that
+$$
+\varphi(y) = \frac{1}{\sqrt{2 \pi}} e^{-y^2/2}
+$$
+and
+$$
+\varphi'(y) =  -y \frac{1}{\sqrt{2 \pi}} e^{-y^2/2} = -y \varphi(y)
+$$
+
+Therefore,
+$$
+y \varphi(y) = - \varphi'(y)
+$$
+
+So
+$$
+\begin{aligned}
+\int_x^{+\infty} y \varphi(y) \,dy 
+&= - \int_x^{+\infty} \varphi'(y) \,dy \\
+&= - \varphi(y)\Big|_x^{+\infty} \\
+&= -(0-\varphi(x)) \\
+&= \varphi(x)
+\end{aligned}
+$$
+
+Substitute it to the $\mathbb{E}[M]$, we have
+$$
+\begin{aligned}
+\mathbb{E}[M]
+&= 2 \int_{-\infty}^{+\infty} \varphi(x) \varphi(x) \,dx \\
+&= \frac{1}{\pi} \int_{-\infty}^{+\infty} e^{-x^2} \,dx \\
+&= \frac{1}{\pi} \int_{-\infty}^{+\infty} e^{-(\sqrt{2}x)^2/2} \,dx \\
+\end{aligned}
+$$
+
+Let $u=\sqrt{2}x$, we have $du = \sqrt{2} dx$, $dx = \frac{1}{\sqrt{2}}du$, so
+$$
+\begin{aligned}
+\mathbb{E}[M]
+&= \frac{1}{\pi} \int_{-\infty}^{+\infty} e^{-(\sqrt{2}x)^2/2} \,dx \\
+&= \frac{1}{\pi \sqrt{2}} \int_{-\infty}^{+\infty} e^{-u^2/2} \,du \\
+&= \frac{1}{\pi \sqrt{2}} \sqrt{2 \pi} \int_{-\infty}^{+\infty} \frac{1}{\sqrt{2 \pi}}e^{-u^2/2} \,du \\
+&= \frac{1}{\sqrt{\pi}}
+\end{aligned}
+$$
+
+Since
+$$
+M+L=X+Y
+$$
+We have
+$$
+\mathbb{E}[M] + \mathbb{E}[L] = \mathbb{E}[X] + \mathbb{E}[Y] = 0
+$$
+so, we have
+$$
+\mathbb{E}[L] = - \frac{1}{\sqrt{\pi}}
+$$
+
+Therefore,
+$$
+\operatorname{Cov}(M,L) = \mathbb{E}(M,L) -\mathbb{E}[M]\mathbb{E}[L] = \frac{1}{\pi} 
+$$
+
+Note that
+$$
+M^2 + L^2 = (M + L)^2 - 2ML = (X+Y)^2 - 2XY = X^2 + Y^2
+$$
+Take expectation, we have
+$$
+\mathbb{E}[M^2] + \mathbb{E}[L^2] = \mathbb{E}[X^2] + \mathbb{E}[Y^2] = 2\mathbb{E}[X^2] = 2(\operatorname{Var}(X) + (\mathbb{E}[X])^2) = 2
+$$
+and we also have
+$$
+M \overset{d} = -L.
+$$
+So we have $\mathbb{E}[M^2] = \mathbb{E}[L^2] = 1$.
+
+So
+$$
+\operatorname{Var}(M) = \mathbb{E}(M^2) - (\mathbb{E}[M])^2 = 1 - \frac{1}{\pi}
+$$
+$$
+\operatorname{Var}(L) = \mathbb{E}(L^2) - (\mathbb{E}[L])^2 = 1 - \frac{1}{\pi}
+$$
+
+Therefore,
+$$
+\operatorname{Corr}(M,L) = \frac{\operatorname{Cov}(M, L)}{\sqrt{\operatorname{Var}(M) \operatorname{Var}(L)}}
+= \frac{\frac{1}{\pi}}{(1 - \frac{1}{\pi})} = \frac{1}{\pi - 1}
+$$
+
+### Q55
+
+Let $U \sim \operatorname{Unif}(−1,1)$ and $V = 2|U|−1$.
+
+(a) Find the distribution of $V$ (give the PDF and, if it is a named distribution we have
+studied, its name and parameters).
+
+Hint: Find the support of $V$, and then find the CDF of $V$ by reducing $P(V \le v)$ to probability calculations about $U$.
+
+(b) Show that $U$ and $V$ are uncorrelated, but not independent. This is also another
+example illustrating the fact that knowing the marginal distributions of two r.v.s does
+not determine the joint distribution.
+
+Answer:
+
+The support of $V$ is $(-1, 1)$.
+
+$$
+\begin{aligned}
+F_V(v)
+&= P(2|U| - 1 \lt v) \\
+&= P(|U| \lt \frac{v+1}{2}) \\
+&= F_U(\frac{v+1}{2}) - F_U(-\frac{v+1}{2}) \\
+&= \frac{v+3}{4} - \frac{1-v}{4} \\
+&= \frac{v+1}{2}
+\end{aligned}
+$$
+for $-1 \le v \le 1$.
+
+So we have
+$$
+f_V(v) = \frac{1}{2}
+$$
+for $-1 \le v \le 1$, otherwise 0.
+
+Therefore, $V \sim \operatorname{Unif}(-1, 1)$.
+
+(b)
+
+Since $U, V$ have the zero mean, we have
+$$
+\begin{aligned}
+\operatorname{Cov}(U, V)
+&= \mathbb{E}[UV] \\
+&= \mathbb{E}[U(2|U| -1)] \\
+&= \frac{1}{2} \int_{-1}^0 (-2 u^2-u) \,du + \frac{1}{2} \int_0^1 (2u^2-u) \,du \\
+&= \int_0^1 u^2 \,du - \frac{1}{2}\int_0^1 u \,du - \int_{-1}^0 u^2 \,du - \frac{1}{2}\int_{-1}^0 u \,du \\
+&= \frac{1}{3} - \frac{1}{4} - \frac{1}{3} + \frac{1}{4} \\
+&= 0
+\end{aligned}
+$$
+
+For $V \le 0$, we need $-\frac{1}{2} \le U \le \frac{1}{2}$. So we have
+$$
+P(V \le 0, U  \ge \frac{2}{3}) = 0.
+$$
+However $P(V \le 0) P(U \ge \frac{2}{3}) \ne 0$, therefore $U, V$ are dependent.
+
+### Q56
+
+Consider the following method for creating a _bivariate Poisson_ (a joint distribution for two r.v.s such that both marginals are Poissons). Let $X = V + W$, $Y= V + Z$ where $V,W,Z$ are i.i.d. $\operatorname{Pois}(\lambda)$ (the idea is to have something borrowed and something new but not something old or something blue).
+
+(a) Find $\operatorname{Cov}(X,Y)$.
+
+(b) Are $X$ and $Y$ independent? Are they conditionally independent given $V$?
+
+(c) Find the joint PMF of $X,Y$ (as a sum).
+
+Answer:
+
+(a)
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X, Y)
+&= \operatorname{Cov}(V+W, V+Z) \\
+&= \operatorname{Cov}(V, V) + \operatorname{Cov}(V, Z) + \operatorname{Cov}(W, V) + \operatorname{Cov}(W, Z) \\
+&= \operatorname{Var}(V) \\
+&= \lambda
+\end{aligned}
+$$
+
+(b)
+
+$X, Y$ are dependent since the covariance must be 0 for two independent r.v.s with finite variance. Given $V=v$, we have $X=W+v, Y=Z+v$, but adding a constant to two independent r.v. does not create dependency.
+
+Therefore, adding $V$ makes them dependent, but condition on $V$ removes the dependence.
+
+(c)
+
+$$
+\begin{aligned}
+f_{X,Y}(x, y)
+&= P(X=x, Y=y) \\
+&= P(V+W=x, V+Z=y) \\
+&= \sum_{v=0}^\infty P(V=v) P(W=x-v, Z=y-v \mid V=v) \\
+&= \sum_{v=0}^\infty P(V=v) P(W=x-v) P(Z=y-v) \\
+&= \sum_{v=0}^{\min(x,y)} P(V=v) P(W=x-v) P(Z=y-v) \\
+&= \sum_{v=0}^{\min(x,y)} e^{-3\lambda}\frac{\lambda^{x+y-v}}{v!(x-v)!(y-v)!}
+\end{aligned}
+$$
+
